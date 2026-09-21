@@ -112,6 +112,12 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
 .eq-title-row .eq-title{ border-bottom:none; margin-bottom:0; padding-bottom:0; flex:1; }
 .eq-reading-list-item{ font-family:"Helvetica Neue",Arial,sans-serif; display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%; text-align:left; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--gold); padding:14px 16px; margin-bottom:10px; cursor:pointer; font-size:15px; color:var(--ink); }
 .eq-reading-list-item:hover{ border-left-color:var(--navy); }
+.eq-idiom{ font-family:"Helvetica Neue",Arial,sans-serif; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--purple); padding:12px 14px; margin-bottom:8px; }
+.eq-idiom-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+.eq-idiom-en{ font-size:16px; font-weight:600; color:var(--navy); }
+.eq-idiom-ua{ font-size:15px; color:var(--ink); margin-top:3px; }
+.eq-idiom-ex{ font-size:13.5px; line-height:1.5; color:var(--muted); margin-top:8px; padding-top:8px; border-top:1px dashed var(--line); }
+.eq-idiom-ex i{ display:block; font-style:normal; margin-top:2px; }
 </style>
 </head>
 <body>
@@ -1326,6 +1332,370 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
           "Увечері ми гуляли набережною і куштували місцеву їжу.",
           "Це була одна з найприємніших відпусток, які в нас були, і ми вже плануємо поїхати знову наступного року."],
       vocab:[["trip","поїздка"],["journey","подорож"],["beach","пляж"],["promenade","набережна"],["local","місцевий"],["relaxing","розслаблюючий"],["to plan","планувати"]]
+    },
+    {
+      title:"My Best Friend", titleUa:"Моя найкраща подруга", level:"A1",
+      en:["This is my best friend. Her name is Olena.",
+          "She is twenty-four years old.",
+          "She has got long dark hair and brown eyes.",
+          "She is very kind and funny.",
+          "We often meet on weekends.",
+          "We like to walk in the park and talk.",
+          "I am very happy to have such a good friend."],
+      ua:["Це моя найкраща подруга. Її звати Олена.",
+          "Їй двадцять чотири роки.",
+          "У неї довге темне волосся і карі очі.",
+          "Вона дуже добра і смішна.",
+          "Ми часто зустрічаємося у вихідні.",
+          "Нам подобається гуляти в парку і розмовляти.",
+          "Я дуже рада мати таку хорошу подругу."],
+      vocab:[["friend","друг/подруга"],["kind","добрий"],["funny","смішний"],["weekend","вихідні"],["to walk","гуляти"],["happy","щасливий"]]
+    },
+    {
+      title:"My Favourite Season", titleUa:"Моя улюблена пора року", level:"A2",
+      en:["My favourite season is autumn.",
+          "I like autumn because the weather is cool and the leaves are red, yellow and orange.",
+          "In September I usually go back to school after the summer holidays.",
+          "In October the days become shorter and it often rains.",
+          "I enjoy walking in the park and looking at the colourful trees.",
+          "Sometimes my family and I drink hot tea and eat homemade cakes.",
+          "Autumn always makes me feel calm and a little bit nostalgic."],
+      ua:["Моя улюблена пора року — осінь.",
+          "Мені подобається осінь, бо погода прохолодна, а листя червоне, жовте й оранжеве.",
+          "У вересні я зазвичай повертаюся до школи після літніх канікул.",
+          "У жовтні дні стають коротшими і часто йде дощ.",
+          "Мені подобається гуляти в парку і милуватися барвистими деревами.",
+          "Іноді ми з родиною п'ємо гарячий чай і їмо домашні пироги.",
+          "Осінь завжди викликає в мене спокій і легку ностальгію."],
+      vocab:[["autumn","осінь"],["leaf/leaves","листок/листя"],["cool","прохолодно"],["to rain","йти (про дощ)"],["colourful","барвистий"],["calm","спокійний"]]
+    },
+    {
+      title:"In the Kitchen", titleUa:"На кухні", level:"A2",
+      en:["Every evening I like to cook dinner for my family.",
+          "Today I am making chicken soup and a fresh salad.",
+          "First, I cut the vegetables: carrots, onions and potatoes.",
+          "Then I put the chicken and the vegetables into a big pot with water.",
+          "I add some salt and pepper and cook it for about forty minutes.",
+          "While the soup is cooking, I prepare the salad with tomatoes and cucumbers.",
+          "When everything is ready, we all sit down at the table and eat together.",
+          "Cooking is not always easy, but I really enjoy it."],
+      ua:["Щовечора я люблю готувати вечерю для своєї родини.",
+          "Сьогодні я готую курячий суп і свіжий салат.",
+          "Спочатку я нарізаю овочі: моркву, цибулю і картоплю.",
+          "Потім я кладу курку і овочі у велику каструлю з водою.",
+          "Додаю трохи солі й перцю і готую близько сорока хвилин.",
+          "Поки суп вариться, я готую салат з помідорів і огірків.",
+          "Коли все готово, ми всі сідаємо за стіл і їмо разом.",
+          "Готувати не завжди легко, але мені це дуже подобається."],
+      vocab:[["to cook","готувати"],["vegetable","овоч"],["pot","каструля"],["salt","сіль"],["pepper","перець"],["together","разом"]]
+    },
+    {
+      title:"Learning English", titleUa:"Вивчення англійської", level:"B1",
+      en:["I have been learning English for almost three years now.",
+          "At first it was quite difficult, especially the grammar and the pronunciation.",
+          "I practise every day: I read short texts, listen to podcasts and watch videos in English.",
+          "Sometimes I write new words in a small notebook so that I don't forget them.",
+          "My biggest problem is speaking, because I often feel shy when I make mistakes.",
+          "However, my teacher says that mistakes are a normal part of learning a language.",
+          "Nowadays I can already have simple conversations with foreigners, which makes me very proud.",
+          "I believe that if I keep practising, my English will become even better."],
+      ua:["Я вивчаю англійську мову вже майже три роки.",
+          "Спочатку це було досить складно, особливо граматика і вимова.",
+          "Я практикуюся щодня: читаю короткі тексти, слухаю подкасти і дивлюся відео англійською.",
+          "Іноді я записую нові слова в маленький зошит, щоб не забути їх.",
+          "Моя найбільша проблема — говоріння, бо я часто соромлюся, коли роблю помилки.",
+          "Однак моя вчителька каже, що помилки — це нормальна частина вивчення мови.",
+          "Наразі я вже можу вести прості розмови з іноземцями, і це мене дуже тішить.",
+          "Я вірю, що якщо я продовжуватиму практикуватися, моя англійська стане ще кращою."],
+      vocab:[["to practise","практикуватися"],["pronunciation","вимова"],["mistake","помилка"],["shy","сором'язливий"],["foreigner","іноземець"],["to improve","покращувати(ся)"]]
+    },
+    {
+      title:"A Job Interview", titleUa:"Співбесіда на роботу", level:"B1",
+      en:["Last week I had a job interview at a big company in the city centre.",
+          "I was quite nervous, so I prepared my answers the night before.",
+          "The interviewer asked me about my previous experience and my strongest skills.",
+          "I explained that I am hard-working, responsible and good at solving problems.",
+          "She also asked why I wanted to work for that company.",
+          "I said that I liked their products and wanted to develop my career there.",
+          "At the end of the interview, I asked a few questions about the job myself.",
+          "A few days later I received an email saying that I got the job, and I was extremely happy."],
+      ua:["Минулого тижня я мала співбесіду на роботу у великій компанії в центрі міста.",
+          "Я досить нервувала, тому підготувала відповіді ще напередодні ввечері.",
+          "Інтерв'юерка запитала мене про попередній досвід і мої найсильніші навички.",
+          "Я пояснила, що я працьовита, відповідальна і вмію добре вирішувати проблеми.",
+          "Вона також запитала, чому я хочу працювати саме в цій компанії.",
+          "Я сказала, що мені подобаються їхні продукти і я хочу розвивати там свою кар'єру.",
+          "Наприкінці співбесіди я сама поставила кілька запитань про роботу.",
+          "Через кілька днів я отримала лист, у якому було написано, що мене прийняли на роботу, і я була надзвичайно щаслива."],
+      vocab:[["interview","співбесіда"],["nervous","нервовий"],["experience","досвід"],["skill","навичка"],["responsible","відповідальний"],["career","кар'єра"]]
+    },
+    {
+      title:"Shopping Online", titleUa:"Покупки онлайн", level:"B1",
+      en:["These days more and more people prefer shopping online instead of going to real shops.",
+          "It is very convenient: you can order almost anything from your phone or computer without leaving home.",
+          "Last month I bought a new jacket and a pair of shoes from an online store.",
+          "The website showed different sizes and colours, and I could read reviews from other customers.",
+          "I paid with my credit card, and the delivery took only three days.",
+          "However, online shopping also has some disadvantages: sometimes the size doesn't fit, or the colour looks different in real life.",
+          "In that case, you usually have to return the item and wait for a refund.",
+          "Despite these problems, I still think online shopping saves a lot of time."],
+      ua:["Останнім часом дедалі більше людей віддають перевагу покупкам онлайн, а не походам у звичайні магазини.",
+          "Це дуже зручно: можна замовити майже все з телефону чи комп'ютера, не виходячи з дому.",
+          "Минулого місяця я купила нову куртку і пару взуття в інтернет-магазині.",
+          "На сайті були різні розміри й кольори, і я могла прочитати відгуки інших покупців.",
+          "Я розрахувалася кредитною карткою, і доставка зайняла лише три дні.",
+          "Проте покупки онлайн мають і деякі недоліки: іноді розмір не підходить або колір виглядає інакше в реальному житті.",
+          "У такому випадку зазвичай доводиться повертати товар і чекати на повернення грошей.",
+          "Попри ці проблеми, я все ж вважаю, що покупки онлайн заощаджують багато часу."],
+      vocab:[["convenient","зручний"],["to order","замовляти"],["review","відгук"],["delivery","доставка"],["refund","повернення грошей"],["disadvantage","недолік"]]
+    },
+    {
+      title:"City Life or Country Life", titleUa:"Життя в місті чи за містом", level:"B1",
+      en:["Some people prefer living in a big city, while others like the quiet life in the countryside.",
+          "In the city there are more job opportunities, shops, restaurants and entertainment.",
+          "However, life in a big city can also be stressful because of traffic, noise and pollution.",
+          "In the countryside the air is cleaner and life moves at a slower pace.",
+          "People there usually know their neighbours well and feel part of a small community.",
+          "On the other hand, it can be harder to find a good job or a hospital nearby.",
+          "Personally, I grew up in a village, but now I live in a city because of my studies.",
+          "I think both types of life have their own advantages, and it depends on what a person values most."],
+      ua:["Деякі люди воліють жити у великому місті, тоді як інші люблять спокійне життя за містом.",
+          "У місті більше можливостей для роботи, магазинів, ресторанів і розваг.",
+          "Проте життя у великому місті може бути стресовим через затори, шум і забруднення.",
+          "За містом повітря чистіше, а життя рухається повільнішим темпом.",
+          "Люди там зазвичай добре знають своїх сусідів і відчувають себе частиною маленької спільноти.",
+          "З іншого боку, там буває важче знайти хорошу роботу чи лікарню поблизу.",
+          "Особисто я виросла в селі, але зараз живу в місті через навчання.",
+          "Я вважаю, що обидва способи життя мають свої переваги, і все залежить від того, що людина цінує найбільше."],
+      vocab:[["countryside","сільська місцевість"],["opportunity","можливість"],["pollution","забруднення"],["neighbour","сусід"],["community","спільнота"],["advantage","перевага"]]
+    },
+    {
+      title:"Social Media and Friendship", titleUa:"Соціальні мережі та дружба", level:"B2",
+      en:["Social media has completely changed the way people communicate with each other.",
+          "Nowadays it is easy to stay in touch with friends who live in different countries, thanks to messaging apps and video calls.",
+          "On the other hand, some researchers argue that spending too much time online can actually make people feel more isolated.",
+          "Instead of meeting friends in person, many people simply scroll through photos and messages on their phones.",
+          "Real conversations, body language and shared experiences are gradually being replaced by likes and short comments.",
+          "I personally try to find a balance: I use social media to arrange meetings, but I still prefer face-to-face conversations.",
+          "In my opinion, technology should support real friendships rather than replace them.",
+          "Ultimately, it is up to each of us to decide how we use these tools in our daily lives."],
+      ua:["Соціальні мережі повністю змінили те, як люди спілкуються між собою.",
+          "Сьогодні легко підтримувати зв'язок із друзями, які живуть в інших країнах, завдяки месенджерам і відеодзвінкам.",
+          "З іншого боку, деякі дослідники стверджують, що надто багато часу онлайн насправді може змушувати людей почуватися більш самотніми.",
+          "Замість того, щоб зустрічатися з друзями наживо, багато людей просто гортають фото й повідомлення в телефоні.",
+          "Справжні розмови, мова тіла і спільні враження поступово заміняються лайками й короткими коментарями.",
+          "Особисто я намагаюся знайти баланс: я використовую соціальні мережі, щоб домовитися про зустрічі, але все ж таки надаю перевагу живому спілкуванню.",
+          "На мою думку, технології мають підтримувати справжню дружбу, а не заміняти її.",
+          "Зрештою, кожен з нас сам вирішує, як використовувати ці інструменти у повсякденному житті."],
+      vocab:[["to communicate","спілкуватися"],["isolated","самотній/ізольований"],["in person","наживо"],["balance","баланс"],["to replace","заміняти"],["daily life","повсякденне життя"]]
+    },
+    {
+      title:"Climate Change", titleUa:"Зміна клімату", level:"B2",
+      en:["Climate change is one of the most serious problems that the world is facing today.",
+          "Scientists say that the average temperature on Earth is rising because of pollution and the burning of fossil fuels.",
+          "As a result, we can already see more extreme weather events, such as heatwaves, floods and droughts.",
+          "Many animals and plants are struggling to survive because their natural habitats are changing so quickly.",
+          "Governments around the world are trying to reduce pollution by supporting renewable energy, such as solar and wind power.",
+          "At the same time, ordinary people can also help by recycling waste, saving energy and using public transport instead of cars.",
+          "Some experts believe that it is not too late to slow down climate change, but only if everyone acts together.",
+          "I think it is important to teach children about the environment from an early age, so that they grow up caring about the planet."],
+      ua:["Зміна клімату — одна з найсерйозніших проблем, з якими сьогодні стикається світ.",
+          "Науковці кажуть, що середня температура на Землі підвищується через забруднення та спалювання викопного палива.",
+          "Як наслідок, ми вже бачимо більше екстремальних погодних явищ, таких як спека, повені та посухи.",
+          "Багатьом тваринам і рослинам важко вижити, бо їхнє природне середовище змінюється надто швидко.",
+          "Уряди по всьому світу намагаються зменшити забруднення, підтримуючи відновлювану енергію, як-от сонячну і вітрову.",
+          "Водночас звичайні люди теж можуть допомогти, переробляючи сміття, економлячи енергію і користуючись громадським транспортом замість автомобілів.",
+          "Деякі експерти вважають, що ще не пізно сповільнити зміну клімату, але лише якщо всі діятимуть разом.",
+          "Я вважаю, що важливо навчати дітей берегти довкілля змалку, щоб вони виросли небайдужими до планети."],
+      vocab:[["climate change","зміна клімату"],["pollution","забруднення"],["fossil fuels","викопне паливо"],["renewable energy","відновлювана енергія"],["to recycle","переробляти (сміття)"],["environment","довкілля"]]
+    },
+    {
+      title:"Working from Home", titleUa:"Робота з дому", level:"B2",
+      en:["Since the pandemic, many companies have allowed their employees to work from home instead of going to the office every day.",
+          "There are clear advantages to this: employees save time and money on transport, and they can organise their day more flexibly.",
+          "For example, I can start work early in the morning and take a longer break for lunch with my family.",
+          "However, working from home also has its challenges, especially when it comes to staying focused.",
+          "It is sometimes tempting to do household chores or watch television instead of finishing an important task.",
+          "Another problem is that employees can feel isolated because they don't see their colleagues in person.",
+          "To deal with this, many companies now organise regular video calls and occasional meetings at the office.",
+          "In my opinion, a mix of working from home and working in the office is probably the best solution for most people."],
+      ua:["Після пандемії багато компаній дозволили своїм працівникам працювати з дому, а не їздити в офіс щодня.",
+          "У цьому є явні переваги: працівники економлять час і гроші на транспорті та можуть гнучкіше організовувати свій день.",
+          "Наприклад, я можу починати роботу рано вранці і робити довшу перерву на обід із родиною.",
+          "Однак робота з дому має і свої труднощі, особливо коли йдеться про те, щоб залишатися зосередженим.",
+          "Іноді виникає спокуса зайнятися домашніми справами або подивитися телевізор замість того, щоб закінчити важливе завдання.",
+          "Ще одна проблема полягає в тому, що працівники можуть почуватися самотніми, бо не бачать колег наживо.",
+          "Щоб впоратися з цим, багато компаній тепер організовують регулярні відеодзвінки та періодичні зустрічі в офісі.",
+          "На мою думку, поєднання роботи з дому і роботи в офісі, ймовірно, є найкращим рішенням для більшості людей."],
+      vocab:[["employee","працівник"],["flexible","гнучкий"],["challenge","труднощі/виклик"],["focused","зосереджений"],["isolated","самотній"],["solution","рішення"]]
+    },
+    {
+      title:"My Morning Routine", titleUa:"Мій ранковий розпорядок", level:"A2",
+      en:["I wake up at seven o'clock every day.",
+          "First, I drink a glass of water and stretch a little.",
+          "Then I make coffee and eat breakfast, usually toast with jam.",
+          "After breakfast, I check my phone for messages.",
+          "I get dressed and pack my bag for work.",
+          "I leave the house at eight fifteen.",
+          "The walk to the bus stop takes about ten minutes.",
+          "On the bus, I often listen to music or read the news.",
+          "I arrive at work before nine.",
+          "This simple routine helps me start the day calmly."],
+      ua:["Я прокидаюся о сьомій годині щодня.",
+          "Спочатку я п'ю склянку води і трохи розтягуюся.",
+          "Потім я варю каву і снідаю, зазвичай тостом із джемом.",
+          "Після сніданку я перевіряю телефон на повідомлення.",
+          "Я одягаюся і збираю сумку на роботу.",
+          "Я виходжу з дому о восьмій п'ятнадцять.",
+          "Дорога до автобусної зупинки займає близько десяти хвилин.",
+          "В автобусі я часто слухаю музику або читаю новини.",
+          "Я приходжу на роботу до дев'ятої.",
+          "Цей простий розпорядок допомагає мені спокійно почати день."],
+      vocab:[["to wake up","прокидатися"],["to stretch","розтягуватися"],["breakfast","сніданок"],["to check","перевіряти"],["to leave","виходити/залишати"],["routine","розпорядок"]]
+    },
+    {
+      title:"A Trip to the Market", titleUa:"Поїздка на ринок", level:"A2",
+      en:["Last Saturday, I went to the local market with my friend.",
+          "The market was full of colorful fruits and vegetables.",
+          "We bought apples, tomatoes, and fresh bread.",
+          "A man was selling homemade cheese near the entrance.",
+          "My friend wanted to try it, so we bought a small piece.",
+          "It tasted really good, so we bought more.",
+          "We also found a stall with handmade jewelry.",
+          "I bought a small bracelet for my sister.",
+          "The market was crowded, but everyone was friendly.",
+          "We left with heavy bags and happy smiles."],
+      ua:["Минулої суботи я ходила на місцевий ринок зі своєю подругою.",
+          "Ринок був сповнений барвистих фруктів і овочів.",
+          "Ми купили яблука, помідори і свіжий хліб.",
+          "Біля входу чоловік продавав домашній сир.",
+          "Моя подруга захотіла його спробувати, тож ми купили невеликий шматочок.",
+          "Він виявився дуже смачним, тому ми купили ще.",
+          "Ми також знайшли прилавок із виробами ручної роботи.",
+          "Я купила невеликий браслет для своєї сестри.",
+          "На ринку було людно, але всі були доброзичливі.",
+          "Ми пішли додому з важкими сумками і щасливими усмішками."],
+      vocab:[["market","ринок"],["fruit","фрукт"],["vegetable","овоч"],["to sell","продавати"],["stall","прилавок"],["crowded","людний"]]
+    },
+    {
+      title:"My Favorite Season", titleUa:"Моя улюблена пора року", level:"A2",
+      en:["My favorite season is autumn.",
+          "I love the colorful leaves on the trees.",
+          "The weather is not too hot and not too cold.",
+          "I enjoy walking in the park during this time.",
+          "Sometimes I collect leaves and take photos of them.",
+          "Autumn also means the start of a new school year.",
+          "I like buying new notebooks and pens.",
+          "In the evening, I drink hot tea and read books.",
+          "The days become shorter, but I don't mind.",
+          "Autumn always makes me feel calm and happy."],
+      ua:["Моя улюблена пора року — осінь.",
+          "Я люблю барвисте листя на деревах.",
+          "Погода не надто спекотна і не надто холодна.",
+          "Мені подобається гуляти в парку в цей час.",
+          "Іноді я збираю листя і фотографую його.",
+          "Осінь також означає початок нового навчального року.",
+          "Мені подобається купувати нові зошити й ручки.",
+          "Увечері я п'ю гарячий чай і читаю книжки.",
+          "Дні стають коротшими, але мене це не бентежить.",
+          "Осінь завжди дарує мені спокій і радість."],
+      vocab:[["season","пора року"],["leaves","листя"],["to collect","збирати"],["notebook","зошит"],["calm","спокійний"],["autumn","осінь"]]
+    },
+    {
+      title:"Learning a New Language", titleUa:"Вивчення нової мови", level:"B1",
+      en:["Learning a new language can be difficult but interesting.",
+          "First, you need to learn basic words and grammar.",
+          "It is important to practice every day, even for a short time.",
+          "Watching movies in the language can help a lot.",
+          "Talking with native speakers is also very useful.",
+          "Many people feel shy at first, but this is normal.",
+          "Making mistakes is part of the learning process.",
+          "Apps and online lessons can support your studies.",
+          "With patience and practice, you will improve slowly.",
+          "In the end, learning a language opens many new opportunities."],
+      ua:["Вивчення нової мови може бути складним, але цікавим.",
+          "Спочатку потрібно вивчити базові слова і граматику.",
+          "Важливо практикуватися щодня, навіть якщо недовго.",
+          "Перегляд фільмів цією мовою може дуже допомогти.",
+          "Розмова з носіями мови також дуже корисна.",
+          "Багато людей спочатку почуваються сором'язливо, але це нормально.",
+          "Помилки — це частина процесу навчання.",
+          "Застосунки та онлайн-уроки можуть підтримати ваше навчання.",
+          "З терпінням і практикою ви поступово покращите свій рівень.",
+          "Зрештою, вивчення мови відкриває багато нових можливостей."],
+      vocab:[["grammar","граматика"],["to practice","практикувати"],["native speaker","носій мови"],["mistake","помилка"],["patience","терпіння"],["opportunity","можливість"]]
+    },
+    {
+      title:"A Rainy Day at Home", titleUa:"Дощовий день удома", level:"A2",
+      en:["Yesterday, it rained all day, so I stayed at home.",
+          "In the morning, I cleaned my apartment and did the laundry.",
+          "Later, I decided to bake a chocolate cake.",
+          "The kitchen smelled wonderful while the cake was in the oven.",
+          "After that, I watched a movie with a cup of tea.",
+          "My cat slept next to me on the sofa.",
+          "In the afternoon, I called my mother to talk about her week.",
+          "We spoke for almost an hour.",
+          "By evening, the rain finally stopped.",
+          "It was a quiet but pleasant day."],
+      ua:["Учора цілий день ішов дощ, тому я залишилася вдома.",
+          "Вранці я прибрала квартиру і попрала білизну.",
+          "Пізніше я вирішила спекти шоколадний торт.",
+          "Кухня чудово пахла, поки торт був у духовці.",
+          "Після цього я подивилася фільм із чашкою чаю.",
+          "Мій кіт спав поруч зі мною на дивані.",
+          "Вдень я подзвонила мамі, щоб поговорити про її тиждень.",
+          "Ми розмовляли майже годину.",
+          "Надвечір дощ нарешті припинився.",
+          "Це був тихий, але приємний день."],
+      vocab:[["to rain","йти (про дощ)"],["laundry","прання"],["to bake","пекти"],["oven","духовка"],["sofa","диван"],["pleasant","приємний"]]
+    },
+    {
+      title:"Planning a Weekend Trip", titleUa:"Планування поїздки на вихідні", level:"B1",
+      en:["My friends and I are planning a weekend trip to the mountains.",
+          "We want to leave early on Saturday morning.",
+          "We will need warm clothes because the weather can be cold there.",
+          "Someone suggested bringing a tent and sleeping outside.",
+          "Others prefer staying in a small guesthouse instead.",
+          "We plan to hike to a nearby lake on the first day.",
+          "In the evening, we will cook dinner together over a fire.",
+          "On Sunday, we hope to visit a small village nearby.",
+          "Everyone is excited about this trip.",
+          "It will be a nice break from our busy lives."],
+      ua:["Ми з друзями плануємо поїздку в гори на вихідні.",
+          "Ми хочемо виїхати рано вранці в суботу.",
+          "Нам знадобиться теплий одяг, бо там може бути холодно.",
+          "Хтось запропонував узяти намет і ночувати надворі.",
+          "Інші натомість воліють зупинитися в невеликому гостьовому будинку.",
+          "Першого дня ми плануємо піти в похід до найближчого озера.",
+          "Увечері ми разом приготуємо вечерю на вогнищі.",
+          "У неділю ми сподіваємося відвідати невелике село неподалік.",
+          "Усі в захваті від цієї поїздки.",
+          "Це буде гарна перерва від нашого зайнятого життя."],
+      vocab:[["mountain","гора"],["tent","намет"],["guesthouse","гостьовий будинок"],["to hike","йти в похід"],["lake","озеро"],["village","село"]]
+    },
+    {
+      title:"My Visit to the Doctor", titleUa:"Мій візит до лікаря", level:"A2",
+      en:["Last week, I had a small cold, so I visited the doctor.",
+          "The waiting room was full of people.",
+          "When it was my turn, the doctor asked about my symptoms.",
+          "I told her about my headache and sore throat.",
+          "She checked my temperature and listened to my chest.",
+          "The doctor said it was just a common cold.",
+          "She recommended rest, warm drinks, and some medicine.",
+          "I thanked her and went to the pharmacy nearby.",
+          "After a few days of rest, I felt much better.",
+          "Now I try to take better care of my health."],
+      ua:["Минулого тижня я трохи застудилася, тому пішла до лікаря.",
+          "Зала очікування була повна людей.",
+          "Коли настала моя черга, лікарка запитала про мої симптоми.",
+          "Я розповіла їй про головний біль і біль у горлі.",
+          "Вона виміряла мою температуру і прослухала грудну клітку.",
+          "Лікарка сказала, що це просто звичайна застуда.",
+          "Вона порадила відпочинок, теплі напої і деякі ліки.",
+          "Я подякувала їй і пішла до найближчої аптеки.",
+          "Після кількох днів відпочинку мені стало набагато краще.",
+          "Тепер я намагаюся краще піклуватися про своє здоров'я."],
+      vocab:[["cold","застуда"],["symptom","симптом"],["sore throat","біль у горлі"],["temperature","температура"],["pharmacy","аптека"],["health","здоров'я"]]
     }
   ];
   READING.sort(byLevel);
@@ -1383,6 +1753,291 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
       .slice(0, 30)
       .map(x=> x.item);
   }
+
+  // ---------- idioms ----------
+  // each item: [idiom, ukrainian meaning / equivalent, example (en), example (ua)]
+  const IDIOMS_RAW = [
+    ["At first blush","на перший погляд","At first blush, the proposal seems promising, but on closer examination its flaws become apparent.","На перший погляд пропозиція здається перспективною, але після ретельнішого розгляду її недоліки стають очевидними."],
+    ["A wet blanket","той, хто псує настрій; зануда","Sarah's constant pessimism threw a wet blanket on their celebration.","Постійний песимізм Сари зіпсував їхнє святкування."],
+    ["Your guess is as good as mine","я знаю не більше за тебе","'Will this flight arrive on time?' 'Your guess is as good as mine.'","«Цей рейс прибуде вчасно?» — «Я знаю не більше за тебе.»"],
+    ["Tuck in","з апетитом узятися до їжі; підіткнути (ковдру)","Mother cooked some delicious food and asked us to tuck in.","Мама приготувала смачну їжу й попросила нас сідати їсти."],
+    ["Speak of the devil","про вовка промовка, а вовк у хату","I hope he doesn't come to the office today — oh, speak of the devil, here he comes.","Сподіваюся, він сьогодні не прийде в офіс — о, про вовка промовка, а він уже тут."],
+    ["Not a spark of decency","ні краплі пристойності","The class showed not a spark of decency by refusing to stand up when the principal entered.","Клас не виявив ні краплі пристойності, відмовившись підвестися, коли зайшов директор."],
+    ["In the heat of the moment","у запалі; під впливом хвилини","I'm afraid I was very arrogant; I was caught up in the heat of the moment.","Боюся, я поводився дуже зарозуміло — просто піддався запалу."],
+    ["Hear it on the grapevine","почути від людей; дізнатися з чуток","I heard on the grapevine that my brother-in-law got the promotion.","Я почув від людей, що мій швагер отримав підвищення."],
+    ["Cook the books","підробляти звітність; «малювати» цифри","Their accountant was charged with cooking the books, and now he's in jail.","Їхнього бухгалтера звинуватили в підробці звітності, і тепер він у в'язниці."],
+    ["Play devil's advocate","відстоювати протилежну думку заради суперечки; бути «адвокатом диявола»","I don't really believe all that — I was just playing devil's advocate.","Я насправді в це не вірю — я лише відігравав роль адвоката диявола."],
+    ["A cash cow","джерело стабільного прибутку; «дійна корова»","The singer was seen as a cash cow for the record label.","Співака вважали дійною коровою для звукозаписної компанії."],
+    ["Burn the midnight oil","працювати чи вчитися допізна","I have a big exam tomorrow, so I'll be burning the midnight oil.","Завтра в мене великий іспит, тож я сидітиму над матеріалом до пізньої ночі."],
+    ["By fits and starts","ривками; з перервами, нерегулярно","The project progressed by fits and starts, with long pauses in between.","Проєкт просувався ривками, з довгими паузами."],
+    ["Under someone's thumb","під чиїмось каблуком; під контролем","I feel like I'm always under his thumb.","Мені здається, що я завжди в нього під каблуком."],
+    ["Out of the way","віддалений, глухий; незвичайний","They live in an out-of-the-way village far from any main road.","Вони живуть у глухому селі, далеко від головних доріг."],
+    ["Be in a tight corner","опинитися в скрутному становищі","Alex realised he was in a tight corner when the client demanded a lower price.","Алекс зрозумів, що опинився в скрутному становищі, коли клієнт зажадав знизити ціну."],
+    ["Keep one's fingers crossed","тримати кулаки (щоб пощастило)","I have a job interview tomorrow, so I'm keeping my fingers crossed.","Завтра в мене співбесіда, тож я тримаю кулаки."],
+    ["The gift of the gab","хист до красномовства; підвішений язик","With his charisma and the gift of the gab, he could captivate any audience.","Завдяки харизмі та підвішеному язику він міг заворожити будь-яку аудиторію."],
+    ["Cost an arm and a leg","коштувати шалених грошей; влетіти в копієчку","The car restoration cost me an arm and a leg, but it was worth it.","Реставрація авто влетіла мені в копієчку, але воно того варте."],
+    ["Smell a rat","запідозрити підступ; відчути, що щось не так","He was so eager to sell his car for such a low price that I began to smell a rat.","Він так поспішав продати авто за таку низьку ціну, що я запідозрив підступ."],
+    ["By hook or by crook","будь-що; всіма правдами й неправдами","She was willing to do whatever it took, by hook or by crook, to meet the deadline.","Вона була готова на все — всіма правдами й неправдами — щоб укластися в термін."],
+    ["Spread like wildfire","поширюватися блискавично, як лісова пожежа","The news of the product launch spread like wildfire through social media.","Новина про запуск продукту миттю облетіла соцмережі."],
+    ["Out of gear","вибитий з колії; порушений (про роботу)","The sudden power outage threw the whole production process out of gear.","Раптове відключення світла вибило з колії весь виробничий процес."],
+    ["Die in harness","померти на посаді; працювати до кінця життя","Even in his old age he kept teaching until he died in harness.","Навіть у старості він продовжував викладати аж до самої смерті."],
+    ["Be snowed under","потопати в роботі; бути завалений справами","I can't go out tonight, I'm snowed under with work and deadlines.","Я не можу піти сьогодні ввечері — потопаю в роботі та дедлайнах."],
+    ["Get the sack","вилетіти з роботи; бути звільненим","After showing up late for work again and again, he finally got the sack.","Після постійних запізнень на роботу його врешті звільнили."],
+    ["Balance the books","звести баланс; узгодити витрати з доходами","We must balance the books before the end of the year.","Ми маємо звести баланс до кінця року."],
+    ["A ballpark figure","приблизна цифра; орієнтовна сума","The manager gave us a ballpark figure of around $50,000, but the real costs could vary.","Керівник назвав орієнтовну суму близько 50 000 доларів, але реальні витрати можуть відрізнятися."],
+    ["Yellow press","жовта преса","Don't believe everything you read in the yellow press.","Не вірте всьому, що пишуть у жовтій пресі."],
+    ["A nine days' wonder","короткочасна сенсація","The new gadget was a nine days' wonder — everyone forgot about it within a week.","Новий гаджет був короткочасною сенсацією — за тиждень про нього всі забули."],
+    ["One swallow does not make a summer","одна ластівка весни не робить","Just because John aced one test doesn't mean he'll excel in the whole course. One swallow does not make a summer.","Те, що Джон блискуче склав один тест, не означає, що він відзначиться на всьому курсі. Одна ластівка весни не робить."],
+    ["Move heaven and earth","зробити все можливе й неможливе","Sarah was ready to move heaven and earth to make her project succeed.","Сара була готова зробити все можливе й неможливе, щоб її проєкт вдався."],
+    ["A miss is as good as a mile","промах є промах (майже не рахується)","He missed the train by only a minute, but a miss is as good as a mile.","Він спізнився на потяг лише на хвилину, але промах є промах."],
+    ["Lock, stock and barrel","повністю, з усім причандаллям","After years of negotiations, they bought the company lock, stock and barrel.","Після багаторічних переговорів вони купили компанію цілком, з усім, що в ній є."],
+    ["Make hay while the sun shines","кувати залізо, поки гаряче","Go and make hay while the sun shines — this could be your chance to get a great job.","Дій, поки гаряче — це може бути твій шанс отримати чудову роботу."],
+    ["All that glitters is not gold","не все те золото, що блищить","She realised that all that glitters is not gold: a high-paying job isn't worth losing her health.","Вона зрозуміла, що не все те золото, що блищить: високооплачувана робота не вартує втрати здоров'я."],
+    ["Jump from the frying pan into the fire","з вогню та в полум'я; з дощу та під ринву","He jumped from the frying pan into the fire when he started his new job.","На новій роботі він потрапив з вогню та в полум'я."],
+    ["Foul play","нечесна гра; злочин","The police suspected foul play in the sudden disappearance of the painting.","Поліція запідозрила злочин у раптовому зникненні картини."],
+    ["A fish out of water","як риба на суші; не у своїй тарілці","Sarah felt like a fish out of water at the fancy gala.","Сара почувалася як риба на суші на розкішному прийомі."],
+    ["A burnt child dreads the fire","обпікся на молоці — дує на воду","After food poisoning from a street vendor, she never ate street food again: a burnt child dreads the fire.","Після отруєння їжею від вуличного торговця вона більше не їла вуличну їжу: обпікся на молоці — дуєш на воду."],
+    ["Set the Thames on fire","здивувати світ; зробити щось видатне","He thinks he's going to set the Thames on fire with his revolutionary ideas.","Він думає, що вразить увесь світ своїми революційними ідеями."],
+    ["A white elephant","дорога й непотрібна річ; тягар","The antique vase looked like a bargain, but turned out to be a white elephant.","Антикварна ваза здавалася вигідною покупкою, але виявилася дорогою непотрібною річчю."],
+    ["Throw dust in someone's eyes","пускати пил в очі","The CEO tried to throw dust in everyone's eyes with a carefully crafted speech.","Директор намагався пустити всім пил в очі ретельно продуманою промовою."],
+    ["Every dog has his day","і на нашій вулиці буде свято","When he unexpectedly won Employee of the Month, he proved that every dog has his day.","Коли він несподівано став працівником місяця, то довів, що і на його вулиці буде свято."],
+    ["Give a dog a bad name and hang him","лиха слава гірша за вирок; репутацію легко зруйнувати","They're just trying to give him a bad name and hang him, without any evidence.","Вони просто намагаються зіпсувати йому репутацію й засудити, не маючи жодних доказів."],
+    ["Go to the devil","іди до біса","After enduring his rude comments for too long, Jane finally told him to go to the devil.","Вислухавши його грубі коментарі, Джейн урешті сказала йому йти до біса."],
+    ["Step into a dead man's shoes","посісти чиєсь місце після відходу; успадкувати посаду","Jane had to step into the dead man's shoes and lead the company through difficult times.","Джейн довелося посісти його місце й вести компанію крізь важкі часи."],
+    ["Halcyon days","щасливі безхмарні дні","She often talked about the halcyon days she spent at her grandparents' farm.","Вона часто розповідала про щасливі безхмарні дні на фермі бабусі й дідуся."],
+    ["Evil days","лихі часи; період нещасть","Many families faced evil days as they went through job losses and financial instability.","Багато родин пережили лихі часи через втрату роботи й фінансову нестабільність."],
+    ["Cut and dried","заздалегідь вирішений; чіткий, без сюрпризів","The decision was cut and dried: Sarah had the most experience in the department.","Рішення було очевидним: у Сари найбільший досвід у відділі."],
+    ["Too many cooks spoil the broth","у семи няньок дитя без ока","Everyone had their own ideas, but too many cooks spoiled the broth.","У кожного були свої ідеї, але в семи няньок дитя без ока — результат вийшов плутаним."],
+    ["Commit to memory","вивчити напам'ять","I spent hours studying the poem so that I could commit it to memory.","Я годинами вчив вірш, щоб запам'ятати його напам'ять."],
+    ["Throw cold water on something","остудити запал; збити ентузіазм","The manager threw cold water on their ambitious ideas by pointing out budget limits.","Менеджер остудив їхні амбітні ідеї, вказавши на бюджетні обмеження."],
+    ["A cock and bull story","небилиця; неправдоподібна вигадка","His explanation for being late was a cock and bull story about being abducted by aliens.","Його пояснення запізнення було небилицею про викрадення прибульцями."],
+
+    ["Beat around the bush","ходити навколо та навколо; не говорити прямо","Don't beat around the bush — tell me exactly what happened.","Не крутись довкола — скажи прямо, що сталося."],
+    ["Cold feet","занервувати перед відповідальним кроком; злякатися","Raj always gets cold feet before giving a presentation.","Радж завжди нервує й губиться перед презентацією."],
+    ["Under the weather","почуватися погано; недужати","Because of back-to-back trips, I'm feeling under the weather.","Через постійні поїздки я почуваюся не дуже добре."],
+    ["Get your act together","візьми себе в руки; збери докупи","If you want to pass the exam, you need to get your act together and start studying.","Якщо хочеш скласти іспит, треба взяти себе в руки й почати вчитися."],
+    ["Hit the sack","лягти спати","I'm exhausted; I'm going to hit the sack early tonight.","Я виснажений, тому сьогодні ляжу спати раніше."],
+    ["The apple of one's eye","зіниця ока; найдорожча людина","Her youngest son is the apple of her eye.","Її наймолодший син — зіниця її ока."],
+    ["Kill two birds with one stone","убити двох зайців одним пострілом","By cycling to work, she kills two birds with one stone: she saves money and gets exercise.","Їздячи на роботу велосипедом, вона вбиває двох зайців: економить гроші й тренується."],
+    ["Good things come to those who wait","хто вміє чекати, той дочекається","She waited years for the promotion, but good things come to those who wait.","Вона роками чекала підвищення, але хто вміє чекати, той дочекається."],
+    ["Back against the wall","загнаний у кут; без виходу","With no money and rent due tomorrow, I had my back against the wall.","Без грошей і з орендою, яку завтра платити, я був загнаний у кут."],
+    ["Up in arms","обурений; готовий боротися","The community is up in arms about the plan to cut down the park's trees.","Місцева громада обурена планом вирубати дерева в парку."],
+    ["Scrape the barrel","брати останнє, що є; вдовольнятися залишками","We're really scraping the barrel by hiring someone so inexperienced.","Ми вже, вважай, шукаємо по сусіках, якщо наймаємо когось такого недосвідченого."],
+    ["Burn one's boats (bridges)","спалити мости; відрізати собі шлях назад","Quitting your job without a backup plan is like burning your bridges.","Звільнитися без запасного плану — це як спалити мости."],
+    ["Break new ground","торувати новий шлях; зробити щось уперше","The scientist broke new ground with her innovative cancer research.","Науковиця торувала новий шлях своїми інноваційними дослідженнями раку."],
+    ["Sell like hot cakes","розходитися як гарячі пиріжки","The new iPhone is selling like hot cakes.","Новий iPhone розходиться як гарячі пиріжки."],
+    ["Run around in circles","крутитися як білка в колесі; марно метушитися","We spent all day running around in circles trying to fix the problem.","Ми цілий день крутилися як білка в колесі, намагаючись розв'язати проблему."],
+    ["On cloud nine","на сьомому небі від щастя","She was on cloud nine after hearing she got the job.","Вона була на сьомому небі, коли дізналася, що її взяли на роботу."],
+    ["Left out in the cold","залишитися осторонь; бути проігнорованим","The new policy left freelancers out in the cold.","Нова політика залишила позаштатних працівників осторонь."],
+    ["Blow hot and cold","бути непослідовним; змінювати рішення чи настрій","He keeps blowing hot and cold about whether he wants to take the job.","Він постійно вагається, чи хоче брати цю роботу."],
+    ["Cut corners","економити на якості; працювати абияк","The builders cut corners, which is why the house started falling apart.","Будівельники економили на якості, тому будинок почав руйнуватися."],
+    ["Boil the ocean","братися за нездійсненне; хапатися за надто велике","We don't need to boil the ocean; let's focus on one issue at a time.","Не треба братися за неосяжне — розглядаймо по одній проблемі."],
+    ["Keep an ear to the ground","бути в курсі подій; тримати руку на пульсі","Keep an ear to the ground for any news about the merger.","Тримай руку на пульсі щодо будь-яких новин про злиття."],
+    ["Eat like a horse","їсти за трьох; мати вовчий апетит","After his workout, he ate like a horse at dinner.","Після тренування він за вечерею їв за трьох."],
+    ["A snowball effect","ефект снігової грудки","Her small business grew into a huge company thanks to the snowball effect of word-of-mouth marketing.","Її маленький бізнес виріс у велику компанію завдяки ефекту снігової грудки від сарафанного радіо."],
+    ["Knit one's brows","насупити брови; нахмуритися","He knit his brows as he tried to solve the complicated puzzle.","Він насупив брови, намагаючись розв'язати складну головоломку."],
+    ["Pie in the sky","нездійсненна мрія; журавель у небі","Her dream of winning the lottery is just pie in the sky.","Її мрія виграти в лотерею — просто журавель у небі."],
+
+    ["In for a penny, in for a pound","взявся за гуж — не кажи, що не дуж; іти до кінця","When the company was booming, Jim was in for a penny, in for a pound — that's how dedicated he was.","Коли компанія процвітала, Джим був готовий іти до кінця — такою була його відданість."],
+    ["A bird in the hand is worth two in the bush","краще синиця в руках, ніж журавель у небі","The detective caught three criminals and let a fourth run — a bird in the hand is worth two in the bush.","Детектив упіймала трьох злочинців і не погналася за четвертим: краще синиця в руках, ніж журавель у небі."],
+    ["A chip off the old block","яблуко від яблуні недалеко падає","When Grandmother saw her grandson collecting coins like her son used to, she knew he was a chip off the old block.","Коли бабуся побачила, що онук збирає монети, як колись її син, вона зрозуміла: яблуко від яблуні недалеко падає."],
+    ["Do unto others as you would have them do unto you","чини з іншими так, як хочеш, щоб чинили з тобою","Peter was cold to that homeless man — he should do unto others as he would have them do unto him.","Пітер був холодний до того безхатька — йому слід чинити з іншими так, як він хоче, щоб чинили з ним."],
+    ["Don't cry over spilt milk","що з воза впало, те пропало; не варто журитися через непоправне","Walter failed his exam, but his dad just said, 'Son, don't cry over spilt milk.'","Волтер провалив іспит, але тато лише сказав: «Синку, що з воза впало, те пропало.»"],
+    ["Every cloud has a silver lining","нема лиха без добра","Yesterday you were sad about your stolen phone, and today you got a promotion. Every cloud has a silver lining!","Учора ти сумував через украдений телефон, а сьогодні тебе підвищили. Нема лиха без добра!"],
+    ["Beside oneself with joy","не тямитися від радості","I can see you're beside yourself with joy about the job. Congratulations!","Бачу, ти не тямишся від радості через роботу. Вітаю!"],
+    ["Fair and square","чесно й відверто; по-чесному","To tell you fair and square, I did everything I was supposed to, but I still feel unfulfilled.","Скажу тобі чесно й відверто: я зробив усе, що мав, але все одно почуваюся незадоволеним."],
+    ["An ace up one's sleeve","козир у рукаві; прихована перевага","Brian stayed quiet at the meeting — who knew he had an ace up his sleeve all along?","Браян мовчав на зборах — хто знав, що весь цей час у нього був козир у рукаві?"],
+    ["A black sheep","паршива вівця (в родині)","They don't talk about Oliver anymore — he turned out to be the black sheep of the family.","Про Олівера вже не говорять — він виявився паршивою вівцею родини."],
+    ["Hook, line and sinker","цілком і повністю; беззастережно","She believed his story hook, line and sinker.","Вона повірила його історії цілком і повністю."],
+    ["Rest on one's laurels","почивати на лаврах","Don't rest on your laurels — the next exam is coming.","Не почивай на лаврах — попереду наступний іспит."],
+    ["Bear a grudge","тримати образу; затаїти злість","I bear a grudge against him for not confiding in me.","Я тримаю на нього образу за те, що він мені не довірився."],
+    ["By the skin of one's teeth","ледве-ледве; ледь-ледь","Lester made the dance team by the skin of his teeth — the audition was about to close.","Лестер ледь-ледь потрапив до танцювальної команди — прослуховування вже майже закривалося."],
+    ["Down for the count","виснажений; вибитий з колії","My dog is down for the count after playing with the frisbee all day.","Мій пес виснажений після цілого дня ігор із фрісбі."],
+    ["Draw the line","провести межу; сказати «стоп»","That's enough, buddy — draw the line before someone loses their patience.","Досить, друже, знай міру, поки хтось не втратив терпіння."],
+    ["Easier said than done","легко сказати, важко зробити","Losing weight is easier said than done — many people lack commitment.","Схуднути — легше сказати, ніж зробити: багатьом бракує наполегливості."],
+    ["Break a leg","ні пуху, ні пера!","Barry, it's time to go on stage and perform your monologue — break a leg!","Баррі, пора виходити на сцену з монологом — ні пуху, ні пера!"],
+    ["Up a creek without a paddle","у безвихідному становищі","Dan tried to leave a restaurant without paying and was stopped by the waiters — he was up a creek without a paddle.","Ден спробував піти з ресторану, не заплативши, але його зупинили офіціанти — він опинився в безвихідному становищі."],
+    ["Give it a whirl","спробувати; ризикнути","I'm terrified of skydiving, but once in my life I'll give it a whirl.","Я боюся стрибків з парашутом, але раз у житті таки спробую."],
+    ["In the fast lane","жити в шаленому темпі; на повну","When Chris turned forty, he decided to live in the fast lane and quit his job for his hobbies.","Коли Крісу виповнилося сорок, він вирішив жити на повну й кинув роботу заради хобі."],
+    ["Go the extra mile","докласти додаткових зусиль","He was willing to go the extra mile for the love of his life, Mia.","Він був готовий докласти всіх зусиль заради коханої Мії."],
+    ["Snug as a bug in a rug","затишно, як у гніздечку","The baby looks as snug as a bug in a rug next to her mother.","Немовля поруч із мамою виглядає так затишно, як у гніздечку."],
+    ["Step up one's game","підняти свою майстерність; почати грати краще","Jennifer had better step up her game if she wants to make it in basketball.","Дженніфер краще підвищити свій рівень, якщо хоче досягти успіху в баскетболі."],
+    ["Can't see the wood for the trees","за деревами не бачити лісу","He argues about the silliest details — he can't see the wood for the trees.","Він сперечається про найдурніші дрібниці — за деревами лісу не бачить."],
+    ["Lose one's marbles","втратити глузд; з'їхати з глузду","Our postman has lost his marbles — every day he leaves Mr Smith's mail at our door.","Наш листоноша з'їхав з глузду: щодня кидає пошту містера Сміта під наші двері."],
+    ["Straight from the horse's mouth","з перших вуст; із самого джерела","Hear it straight from the horse's mouth: his factory burned down right before his eyes.","Слухай з перших вуст: його фабрика згоріла в нього на очах."],
+    ["Cry wolf","піднімати хибну тривогу","You've cried wolf so many times that no one believes you now.","Ти стільки разів піднімав хибну тривогу, що тобі вже ніхто не вірить."],
+    ["Palm off","підсунути; збути неякісне за справжнє","This shopkeeper always palms off old stock on customers.","Цей крамар завжди підсовує покупцям заліжалий товар."],
+    ["Have bigger fish to fry","мати важливіші справи","Please don't call me today — I have bigger fish to fry.","Будь ласка, не дзвони мені сьогодні — у мене важливіші справи."],
+    ["Look before you leap","сім разів відміряй, один раз відріж","Don't sell all your shares while the market is low — look before you leap.","Не продавай усі акції, поки ринок падає: сім разів відміряй, один раз відріж."],
+    ["On thin ice","ходити по тонкому льоду; у ризикованому становищі","Andy skipped work for a week saying he was sick, and now his boss says he's on thin ice.","Енді тиждень прогулював, посилаючись на хворобу, і тепер начальник каже, що він ходить по тонкому льоду."],
+    ["Rain on someone's parade","зіпсувати комусь свято чи плани","He told his wife he didn't want to rain on her parade, but they had to change their holiday dates.","Він сказав дружині, що не хоче псувати їй настрій, але їм довелося змінити дати відпустки."],
+    ["Take a rain check","відкласти на потім (запрошення)","He invited me to dinner with his family, but I had plans, so I took a rain check.","Він запросив мене на вечерю з родиною, але в мене були справи, тож я попросила відкласти."],
+    ["Take it with a grain (pinch) of salt","ставитися критично; не сприймати за чисту монету","She tells great stories, but we take everything she says with a grain of salt.","Вона розповідає чудові історії, але ми не сприймаємо її слова за чисту монету."],
+    ["A cakewalk","легше легкого; як дві копійки","Everyone took hours to write the code, but Adam did it like a cakewalk.","Усі годинами писали код, а Адам зробив це легше легкого."],
+    ["Throw caution to the wind","відкинути обережність; ризикнути","The carer threw caution to the wind by taking a sick baby outside.","Няня знехтувала обережністю й винесла хвору дитину надвір."],
+    ["Penny-wise and pound-foolish","економити на дрібницях і розкидатися на великому","He eats instant noodles every day, but throws a big party for his dog. Truly penny-wise and pound-foolish.","Він щодня їсть локшину швидкого приготування, а для свого пса влаштовує велику вечірку. Справді економить на дрібницях і розкидається на великому."],
+    ["The whole nine yards","усе до кінця; на повну програму","I want to know everything about this merger — the whole nine yards.","Я хочу знати все про це злиття — від і до."],
+    ["The best thing since sliced bread","найкраще з усього, що придумали","Bluetooth is officially the best thing since sliced bread.","Bluetooth — офіційно найкраще, що придумали."],
+    ["Bite off more than you can chew","узяти на себе забагато; не по зубах","Andrew promised his boss to triple sales, but he bit off more than he could chew.","Ендрю пообіцяв начальнику втричі збільшити продажі, але взяв на себе забагато."],
+    ["Play it by ear","діяти за обставинами; імпровізувати","I went to Canada and played it by ear — no itinerary, no schedules.","Я поїхав до Канади й діяв за обставинами — без маршруту й розкладу."],
+    ["Ignorance is bliss","блаженний, хто не знає; менше знаєш — краще спиш","His wife never knew about his insider trading, so she was spared — ignorance is bliss.","Дружина не знала про його інсайдерську торгівлю, тож їй було спокійно: менше знаєш — краще спиш."],
+    ["Put something on ice","відкласти; поставити на паузу","On the boss's orders, Michael put his personal matters on ice.","За наказом начальника Майкл відклав особисті справи."],
+    ["You can say that again","і не кажи; це щира правда","'The Earth is bleeding.' 'You can say that again, pal.'","«Земля стікає кров'ю.» — «І не кажи, друже.»"],
+    ["Bite the bullet","стиснути зуби й зробити; зціпити зуби","Vik didn't want chemotherapy, but at his wife's insistence he bit the bullet.","Вік не хотів хіміотерапії, але через наполягання дружини стиснув зуби й погодився."],
+    ["Go back to the drawing board","почати спочатку; переробити план","It isn't too late to go back to the drawing board and rethink your mistakes.","Ще не пізно почати спочатку й осмислити свої помилки."],
+    ["Stick to one's guns","стояти на своєму","Everyone disagreed, but he stuck to his guns and defended his decision.","Усі були проти, але він стояв на своєму й відстоював рішення."],
+    ["At the eleventh hour","в останню мить","Harshit put his phone charger in his bag at the eleventh hour, just before leaving for Shimla.","Гаршит поклав зарядку в сумку в останню мить, перед від'їздом до Шімли."],
+    ["Swan song","лебедина пісня; остання робота","This painting was the artist's swan song.","Ця картина стала лебединою піснею художника."],
+    ["A wild goose chase","марна погоня; безглузде шукання","Catching two thieves on a packed road was a real wild goose chase for the policeman.","Ловити двох злодіїв на забитій людьми дорозі було для поліцейського справжньою марною погонею."],
+    ["Bury the hatchet","закопати сокиру війни; помиритися","My father buried the hatchet by dividing the pasta equally between me and my sister.","Тато помирив нас із сестрою, порівну розділивши пасту."],
+    ["Bell the cat","повісити дзвоник коту; наважитися на ризиковане діло","Someone has to bell the cat and tell the commissioner that his own men started the violence.","Комусь треба наважитися й сказати комісару, що насильство розпочали його ж люди."],
+    ["Turn a deaf ear","прикидатися глухим; ігнорувати","Whenever her mother complained about her phone use, Anu turned a deaf ear.","Щоразу, коли мати скаржилась на її телефон, Ану вдавала, що не чує."],
+    ["At sea","розгубитися; бути в замішанні","I was at sea while choosing a dress for my sister's wedding.","Я розгубилася, обираючи сукню на весілля сестри."],
+    ["In the doldrums","у пригніченому стані; у зневірі","When I heard about the rising COVID-19 cases in my area, I was in the doldrums.","Коли я дізналася про зростання випадків COVID-19 у моєму районі, я впала в зневіру."],
+    ["Hit the books","сісти за підручники; вчитися","I can't come to dinner — I have to hit the books for my exams.","Я не зможу прийти на вечерю — треба сісти за підручники перед іспитами."],
+    ["Twist someone's arm","переконати; «викрутити руки»","I wasn't planning to come to the party, but you twisted my arm by reminding me of the food!","Я не збирався йти на вечірку, але ти мене вмовив, нагадавши про смаколики!"],
+    ["Stab someone in the back","зрадити; вдарити ножем у спину","My uncle trusted his driver, but he stabbed him in the back when he saw the money.","Дядько довіряв своєму водієві, але той зрадив його, побачивши гроші."],
+    ["Go cold turkey","різко покинути звичку","No one could believe my father gave up sweets — he went cold turkey when the doctors told him he had diabetes.","Ніхто не міг повірити, що тато відмовився від солодкого: він різко кинув, коли лікарі сказали про діабет."],
+    ["Ring a bell","здаватися знайомим; щось нагадувати","Why does this name ring a bell? Was this girl at my school?","Чому це ім'я мені щось нагадує? Ця дівчина вчилася в моїй школі?"],
+    ["Cut to the chase","перейти до суті","The submissions were due tonight, so the boss cut to the chase and told us to start working.","Здавати роботи треба було ввечері, тому начальник перейшов до суті й наказав братися до справи."],
+    ["Blow off steam","випустити пару; розрядитися","Shina went running to blow off steam after a huge fight with her mother.","Шіна пішла бігати, щоб випустити пару після сильної сварки з мамою."],
+    ["Face the music","відповісти за свої вчинки","We did it, and now it's time to face the music.","Ми це зробили, а тепер настав час відповідати."],
+    ["Have sticky fingers","бути нечистим на руку; красти","The cashier had sticky fingers — he stole around $2,000 and ran from the bank.","Касир був нечистий на руку: украв близько 2000 доларів і втік з банку."],
+    ["Break the bank","розорити; коштувати надто дорого","I had to break the bank to buy these shoes!","Мені довелося витратити купу грошей на це взуття!"],
+    ["It is always darkest before the dawn","найтемніша ніч — перед світанком","I know you've been through the worst, but remember: it's always darkest before the dawn.","Я знаю, що ти пройшов через найгірше, але пам'ятай: найтемніша ніч — перед світанком."],
+    ["Jump the gun","поспішити; діяти передчасно","I think I jumped the gun by sending the email before they told me the time.","Здається, я поспішив, надіславши лист раніше, ніж вони назвали час."],
+    ["Wear one's heart on one's sleeve","не приховувати емоцій; мати душу нараспашку","She wears her heart on her sleeve and often gets hurt.","Вона не приховує своїх почуттів і через це часто страждає."],
+    ["Cut no ice","не справити враження; не подіяти","Your poetry cuts no ice with me.","Твої вірші на мене не справляють враження."],
+    ["Light at the end of the tunnel","світло в кінці тунелю","I can see the light at the end of the tunnel in my relationship with her.","Я бачу світло в кінці тунелю в наших стосунках."],
+    ["Through thick and thin","крізь вогонь і воду; у горі й радості","Books and music stay by your side through thick and thin.","Книжки й музика залишаються з тобою в горі й радості."],
+    ["Cry for the moon","просити неможливого; вимагати зірку з неба","You're crying for the moon asking for tickets to this concert!","Ти просиш неможливого — квитків на цей концерт!"],
+    ["Read between the lines","читати між рядків","If you read between the lines, her song is really about loneliness.","Якщо читати між рядків, її пісня насправді про самотність."],
+    ["Don't give up your day job","не кидай основну роботу (це в тебе не надто виходить)","I love painting, but I shouldn't give up my day job just yet.","Я люблю малювати, але кидати основну роботу мені ще рано."],
+
+    ["A left-handed compliment","сумнівний комплімент; образа під виглядом похвали","Her words on my blog sound like a left-handed compliment.","Її слова про мій блог звучать як сумнівний комплімент."],
+    ["Once in a blue moon","дуже рідко; раз на сто літ","I visit her place once in a blue moon.","Я заходжу до неї раз на сто літ."],
+    ["Call a spade a spade","називати речі своїми іменами","I won't lie about it — I'll call a spade a spade.","Я не буду брехати — називатиму речі своїми іменами."],
+    ["Flesh and blood","рідна кров; людська природа","It's only flesh and blood to feel such strong emotions at a time like this.","У такий час сильні емоції — це цілком по-людськи."],
+    ["Jam on the brakes","різко загальмувати","I had to jam on the brakes when I saw the deer.","Мені довелося різко загальмувати, коли я побачив оленя."],
+    ["Notch up","здобути; зафіксувати (перемогу, рекорд)","The team notched up their fifth win in a row.","Команда здобула вже п'яту перемогу поспіль."],
+    ["A slap on the wrist","легке покарання; догана для годиться","You'll get a slap on the wrist for painting this wall, but don't do it again.","За розмальовану стіну тебе лише злегка насварять, але більше так не роби."],
+    ["A knee-jerk reaction","рефлекторна реакція; необдумана відповідь","His statement was just a knee-jerk reaction.","Його заява була лише необдуманою реакцією."],
+    ["Once bitten, twice shy","обпечений раз — вдруге обережний","Once bitten, twice shy — after his fall, he refuses to ski again.","Обпечений раз — вдруге обережний: після падіння він відмовляється кататися на лижах."],
+    ["Forty winks","коротка дрімота","I'll just have forty winks, I promise.","Я лише трохи подрімаю, обіцяю."],
+    ["Up for grabs","вільний для всіх; доступний","This pizza slice is up for grabs!","Цей шматок піци — для першого, хто візьме!"],
+    ["As old as the hills","старий як світ","The man looks as old as the hills.","Цей чоловік виглядає старим як світ."],
+    ["Back to square one","знову на початку; усе спочатку","Your mistake has brought us back to square one.","Через твою помилку ми знову на початку."],
+    ["Round the bend","божевільний; з глузду з'їхав","My neighbour is round the bend — don't mess with her.","Моя сусідка не при своєму розумі — краще з нею не зв'язуватися."],
+    ["Against the clock","у гонитві за часом; поспіхом","I have to hurry to the meeting — I'm racing against the clock.","Мені треба поспішати на зустріч — я в гонитві за часом."],
+    ["Black and blue","у синцях","What happened? Your eye looks black and blue.","Що сталося? У тебе око в синцях."],
+    ["Have the blues","мати хандру; сумувати","After meeting her, I'm feeling the blues.","Після зустрічі з нею в мене хандра."],
+    ["Be glad to see the back of someone","радіти, що хтось нарешті пішов","Tomorrow I'll be glad to see the back of her.","Завтра я буду радий, що вона нарешті піде."],
+    ["Black out","знепритомніти","I blacked out after two drinks.","Я знепритомнів після двох келихів."],
+    ["Get in shape","прийти у форму","I need a proper schedule to get in shape before the graduation ceremony.","Мені потрібен чіткий розклад, щоб прийти у форму до випускного."],
+
+    ["Close-fisted","скупий; скупердяга","He was known for being close-fisted when it came to lending money to friends.","Він був відомий скупістю, коли йшлося про позики друзям."],
+    ["Square the circle","квадратура круга; братися за нерозв'язне","Convincing her strict parents to let her go on a solo trip was like squaring the circle.","Переконати її суворих батьків відпустити її саму в подорож було все одно що розв'язувати квадратуру круга."],
+    ["The ball is in your court","твій хід; тепер черга за тобою","She did her best, and now the ball is in your court.","Вона зробила все, що могла, а тепер твій хід."],
+    ["Pick and choose","вибирати вибагливо; перебирати","She can't just pick and choose which tasks she wants to do.","Вона не може просто перебирати, які завдання їй виконувати."],
+    ["A clean bill of health","повне «добро» на здоров'я; підтвердження, що все гаразд","After the check-up, the doctor gave him a clean bill of health.","Після огляду лікар підтвердив, що він цілком здоровий."],
+    ["Stress out","нервувати; виснажуватися від стресу","She's been really stressed out lately because of her heavy workload.","Останнім часом вона сильно нервує через велике навантаження."],
+    ["No spring chicken","уже не першої молодості","He's no spring chicken, but he still runs every morning.","Він уже не першої молодості, але досі бігає щоранку."],
+    ["A clean sweep","повна перемога; «чистий» виграш","The ruling party made a clean sweep in the election, winning every seat.","Правляча партія повністю перемогла на виборах, отримавши всі місця."],
+    ["Catch one's eye","впасти в око; привернути увагу","Her bright red dress was enough to catch anyone's eye as she walked in.","Її яскраво-червона сукня привертала погляди, коли вона входила до кімнати."],
+    ["Care killed the cat","не варто зациклюватися й хвилюватися до смерті","Don't fret so much — care killed the cat.","Не тривож себе так: журба вбила й кота."],
+    ["Burn the candle at both ends","працювати на знос; горіти на всіх фронтах","He seems to be burning the candle at both ends, trying to balance all his responsibilities.","Схоже, він працює на знос, намагаючись упоратися з усіма обов'язками."],
+    ["Good wine needs no bush","добрий товар сам себе хвалить","Handcrafted wines spread far and wide, proving that good wine needs no bush.","Вина ручної роботи стали відомі всюди — добрий товар сам себе хвалить."],
+    ["Kick the bucket","віддати Богу душу; «дати дуба»","He'd rather kick the bucket on his feet than live on his knees.","Він волів би померти стоячи, аніж жити на колінах."],
+    ["If the cap fits, wear it","якщо це про тебе — прийми критику","Well, if the cap fits, wear it. You've been known to lose things too.","Ну, якщо це про тебе — прийми. Ти теж відомий тим, що все губиш."],
+    ["Make bricks without straw","працювати без потрібних матеріалів","Finishing this project with such limited resources feels like making bricks without straw.","Закінчувати цей проєкт з такими обмеженими ресурсами — це як виготовляти цеглу без соломи."],
+    ["A bolt from the blue","грім серед ясного неба","Getting a job offer from that prestigious company was a bolt from the blue.","Пропозиція роботи від тієї престижної компанії була як грім серед ясного неба."],
+    ["In cold blood","холоднокровно; навмисно й безжально","The whole family was murdered in cold blood.","Усю родину вбили холоднокровно."],
+    ["Bite the dust","зазнати краху; програти","The ambitious project eventually bit the dust due to lack of funding.","Амбітний проєкт зрештою зазнав краху через брак фінансування."],
+    ["Behind the scenes","за лаштунками","Behind the scenes, a dedicated team of engineers worked tirelessly to make the event flawless.","За лаштунками віддана команда інженерів невтомно працювала, щоб захід пройшов бездоганно."],
+    ["Cause bad blood","посіяти ворожнечу","Spreading rumours eventually caused bad blood between her and the rest of the office.","Поширення чуток зрештою посіяло ворожнечу між нею та рештою офісу."],
+    ["Backbite","обмовляти за спиною","Sarah often backbites her colleagues when they are not around.","Сара часто обмовляє колег за спиною."],
+    ["Bag and baggage","з усім майном; з усіма пожитками","They left nothing behind, departing bag and baggage.","Вони нічого не залишили, поїхавши з усіма пожитками."],
+    ["Have no backbone","бути безхребетним; не мати характеру","He never does anything to improve his situation — he clearly has no backbone.","Він нічого не робить, щоб покращити своє становище, — очевидно, він безхребетний."],
+    ["Take up arms","взятися за зброю; повстати","The labour union decided to take up arms against unfair working conditions.","Профспілка вирішила повстати проти несправедливих умов праці."],
+    ["On pins and needles","як на голках","She was on pins and needles waiting for the results.","Вона була як на голках, чекаючи на результати."],
+    ["Below the belt","удар нижче пояса","He hit below the belt by bringing up his opponent's family problems.","Він завдав удару нижче пояса, згадавши сімейні проблеми свого суперника."],
+    ["Roll up one's sleeves","закасати рукави","She rolled up her sleeves and helped the team at once.","Вона закасала рукави й одразу допомогла команді."],
+    ["The other side of the coin","зворотний бік медалі","Teams might raise sales, but the other side of the coin is overworked employees.","Команди можуть збільшити продажі, але зворотний бік медалі — перевантажені працівники."],
+    ["Rock the boat","розхитувати човен; порушувати спокій","We already have too much homework — let's not rock the boat and get more!","У нас і так забагато домашки — не розхитуймо човен, щоб не дали ще!"],
+    ["Call it a night","закінчити на сьогодні (ввечері)","It's probably best to call it a night.","Мабуть, на сьогодні краще закінчити."],
+    ["Call it a day","закінчити на сьогодні (роботу)","We've done enough work today, I'm tired — let's call it a day.","Ми сьогодні достатньо попрацювали, я втомився — закінчуймо на сьогодні."],
+    ["Clean as a whistle","чистісінький; бездоганно чистий","After the cleaning, the whole flat was clean as a whistle.","Після прибирання вся квартира була чистісінька."],
+    ["Two heads are better than one","одна голова добре, а дві краще","Two heads are better than one when it comes to solving problems.","Одна голова добре, а дві краще, коли йдеться про розв'язання проблем."],
+    ["A rising tide lifts all boats","загальне зростання вигідне всім","A rising tide lifts all boats — economic growth helps employees save money.","Загальне зростання вигідне всім: економічне піднесення допомагає працівникам заощаджувати."],
+    ["Like a cat on a hot tin roof","не знаходити собі місця; як на розжареній сковороді","She's been waiting for the doctor's call with her test results, so she's been like a cat on a hot tin roof all day.","Вона чекає на дзвінок лікаря з результатами аналізів і цілий день не знаходить собі місця."],
+
+    ["Shoot from the hip","казати чи діяти згарячу, не подумавши","Don't feel bad about what he said — he tends to shoot from the hip, but he means no harm.","Не ображайся на його слова — він любить говорити навмання, але зла не бажає."],
+    ["Shoot oneself in the foot","нашкодити самому собі","He shot himself in the foot by telling the interviewer about the other candidates.","Він сам собі нашкодив, розповівши інтерв'юерові про інших кандидатів."],
+    ["Draw first blood","першим завдати удару; отримати перевагу","I drew first blood in the tournament and quickly dispatched my opponent.","Я першим завдав удару в турнірі й швидко впорався із суперником."],
+    ["Play one's cards right","правильно розіграти карти; діяти розумно","Play your cards right in college and you'll get a great job after graduation.","Розумно скористайся часом в університеті — і після випуску матимеш чудову роботу."],
+    ["Egg on one's face","опинитися в дурнях; зганьбитися","Terry had egg on his face after boasting that the exams were easy, then failing most of them.","Террі зганьбився: розхвалював, що іспити легкі, а потім завалив більшість із них."],
+    ["Kill the goose that lays the golden eggs","зарізати курку, що несе золоті яйця","Tearing down the park's top attraction would be killing the goose that lays the golden eggs.","Знести головну атракцію парку — це зарізати курку, що несе золоті яйця."],
+    ["Behind one's back","за спиною","I know he talks about me behind my back, so I don't trust him.","Я знаю, що він говорить про мене за спиною, тому не довіряю йому."],
+    ["Take a back seat","відійти на другий план; поступитися керівництвом","The founder decided to take a back seat and let the board run the business.","Засновник вирішив відійти на другий план і довірити керування правлінню."],
+    ["Right off the bat","одразу; з місця в кар'єр","He took one bite of the burger and knew right off the bat that something was wrong.","Він відкусив шматок бургера й одразу зрозумів, що щось не так."],
+    ["One's heart skips a beat","серце завмирає; серце шалено б'ється","Her heart skipped a beat when she heard her name in the list of finalists.","Її серце завмерло, коли вона почула своє ім'я у списку фіналістів."],
+    ["Have one's heart in one's mouth","серце в п'ятки; вкрай хвилюватися","You don't look relaxed — it seems your heart is in your mouth.","Ти виглядаєш не розслабленим — схоже, серце в тебе вже в п'ятах."],
+    ["Not the only fish in the sea","світ клином не зійшовся","When Bob left Sally, all we could say was that he wasn't the only fish in the sea.","Коли Боб залишив Саллі, ми могли лише сказати, що світ на ньому клином не зійшовся."],
+    ["Not one's cup of tea","не в моєму смаку; не для мене","Halfway through the film, I realised its humour was not my cup of tea.","На середині фільму я зрозумів, що такий гумор не в моєму смаку."],
+    ["A piece of cake","легше легкого","The boy found the project a piece of cake because it was so easy.","Хлопчик вважав проєкт легшим за легке, бо він був дуже простий."],
+    ["The pot calling the kettle black","чия б корова мичала, а твоя мовчала","You're upset that I was late? That's the pot calling the kettle black!","Ти образився, що я запізнився? Чия б корова мичала!"],
+    ["In the same boat","в одному човні; в однаковому становищі","If you lose your job, I'll lose mine — we're both in the same boat.","Якщо ти втратиш роботу, я втрачу свою — ми в одному човні."],
+    ["Miss the boat","прогавити нагоду","He missed the boat when he didn't apply for the job on time.","Він прогавив нагоду, вчасно не подавши заявку на роботу."],
+    ["Over my dead body","тільки через мій труп","I told John he could shave his head over my dead body.","Я сказала Джону, що поголиться він хіба через мій труп."],
+    ["Make one's blood boil","доводити до сказу; кров закипає","When I hear stories of cruelty to animals, it makes my blood boil.","Коли я чую історії про жорстоке поводження з тваринами, у мене кров закипає."],
+    ["Bounce something off someone","обговорити ідею з кимось, щоб почути думку","Can I bounce a few ideas off you before the meeting?","Можна обговорити з тобою кілька ідей перед зустріччю?"],
+    ["Pour one's heart out","виливати душу","I can't pour my heart out to you if you're distracted by everything around you.","Я не можу вилити тобі душу, якщо тебе відволікає все навколо."],
+
+    ["On top of the world","на вершині щастя; у піднесеному настрої","She was on top of the world after he agreed to marry her.","Вона була на вершині щастя, коли він погодився одружитися з нею."],
+    ["In seventh heaven","на сьомому небі","I was in seventh heaven when I saw my appraisal letter.","Я була на сьомому небі, коли побачила лист із результатами оцінювання."],
+    ["Over the moon","дуже радий; у захваті","When she sent me chocolates and a note, I was over the moon.","Коли вона надіслала мені цукерки й записку, я був у захваті."],
+    ["Walking on air","літати від щастя","He's been walking on air ever since he got the job.","Відтоді як він отримав роботу, він літає від щастя."],
+    ["Tickled pink","у захваті; надзвичайно задоволений","My grandmother was tickled pink with the flowers.","Бабуся була в захваті від квітів."],
+    ["Happy as a clam","цілком задоволений життям","He sits by the sea all day, happy as a clam.","Він цілий день сидить біля моря, цілком задоволений життям."],
+
+    ["Money talks","гроші вирішують усе","In this business, money talks.","У цьому бізнесі гроші вирішують усе."],
+    ["Rake it in","загрібати гроші лопатою","Since the app went viral, they've been raking it in.","Відтоді як застосунок став вірусним, вони гребуть гроші лопатою."],
+    ["A penny for your thoughts","про що ти думаєш?","You've been so quiet — a penny for your thoughts?","Ти такий мовчазний — про що думаєш?"],
+    ["Rolling in dough","купатися в грошах","Ever since their startup was sold, they've been rolling in dough.","Відтоді як їхній стартап продали, вони купаються в грошах."],
+    ["A penny-pincher","скнара; той, хто рахує кожну копійку","My uncle is such a penny-pincher that he never leaves a tip.","Мій дядько такий скнара, що ніколи не залишає чайових."],
+    ["In the black","у прибутку; фінансово стабільний","After a difficult year, the company is finally in the black.","Після важкого року компанія нарешті працює в прибуток."],
+    ["On a shoestring budget","на мізерні кошти; з мінімальним бюджетом","They filmed the whole movie on a shoestring budget.","Вони зняли весь фільм на мізерні кошти."],
+    ["Rob Peter to pay Paul","латати одну діру, роблячи іншу; брати в борг, щоб віддати борг","Taking a new loan to repay the old one is just robbing Peter to pay Paul.","Брати новий кредит, щоб віддати старий, — це латати одну діру, роблячи іншу."],
+
+    ["The bee's knees","просто чудо; найкраще з усього","Her performance in the play was the bee's knees.","Її гра у виставі була просто чудом."],
+    ["The cream of the crop","вершки; найкращі з найкращих","Only the cream of the crop made it to the final round of the quiz.","До фінального раунду вікторини потрапили лише найкращі з найкращих."],
+    ["A cut above the rest","на голову вищий за інших","His culinary skills were a cut above the rest, making him the top chef in town.","Його кулінарні навички були на голову вищі за інших — тож він став найкращим шефом міста."],
+    ["Have the world at one's feet","мати весь світ біля своїх ніг","After winning the championship, he seemed to have the world at his feet.","Після перемоги в чемпіонаті здавалося, що весь світ біля його ніг."],
+    ["In a league of one's own","у власній лізі; поза конкуренцією","Her dedication put her in a league of her own among her peers.","Її відданість справі поставила її в окрему лігу серед ровесників."],
+    ["Rise above the crowd","вирізнятися з-поміж усіх","Her ability to stay focused helped her rise above the crowd and reach her goals.","Здатність зберігати зосередженість допомогла їй вирізнитися з-поміж інших і досягти цілей."],
+    ["Second to none","нікому не поступається","The quality of their customer service is second to none in the industry.","Якість їхнього обслуговування клієнтів не поступається нікому в галузі."],
+    ["Stand head and shoulders above","стояти на голову вище (за інших)","Her innovative approach allowed her to stand head and shoulders above her colleagues.","Її новаторський підхід дозволив їй стояти на голову вище за колег."],
+
+    ["Break the ice","розтопити лід; зав'язати розмову","A joke is a good way to break the ice.","Жарт — хороший спосіб розтопити лід."],
+    ["It's raining cats and dogs","ллє як з відра","Take an umbrella — it's raining cats and dogs!","Візьми парасольку — ллє як з відра!"],
+    ["Pull yourself together","візьми себе в руки; заспокойся","Pull yourself together — the interview starts in five minutes.","Візьми себе в руки — співбесіда починається за п'ять хвилин."]
+  ];
+
+  // Guard against repeats: same idiom (ignoring case, punctuation and leading a/an/the) is kept once.
+  const IDIOMS = (function(){
+    const norm = s => s.toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim().replace(/^(a|an|the) /, "");
+    const seen = new Set();
+    const list = [];
+    IDIOMS_RAW.forEach(it=>{
+      const key = norm(it[0]);
+      if(seen.has(key)) return;
+      seen.add(key);
+      list.push(it);
+    });
+    list.sort((a,b)=> norm(a[0]).localeCompare(norm(b[0])));
+    return list;
+  })();
+  const IDIOM_ITEMS = IDIOMS.map(it=> [it[0], it[1], "other", "B2"]);
 
   // ---------- theory data ----------
   const THEORY = [
@@ -1621,6 +2276,7 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
     posLevel: "all",
     posQuery: "",
     readingIndex: 0,
+    idiomQuery: "",
     showTranslation: false,
     topic: null,
     blocks: [],
@@ -1826,6 +2482,7 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
     else if(state.view === "dictionary") renderDictionary(wrap);
     else if(state.view === "readingList") renderReadingList(wrap);
     else if(state.view === "readingText") renderReadingText(wrap);
+    else if(state.view === "idiomList") renderIdiomList(wrap);
     else if(state.view === "progress") renderProgress(wrap);
   }
 
@@ -1835,6 +2492,7 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
     {views:["theoryList","theoryArticle"], label:"Теорія", go:"theoryList"},
     {views:["dictionary"], label:"Словник", go:"dictionary"},
     {views:["readingList","readingText"], label:"Читання", go:"readingList"},
+    {views:["idiomList"], label:"Ідіоми", go:"idiomList"},
     {views:["progress"], label:"Прогрес", go:"progress"}
   ];
   function renderModeTabs(wrap){
@@ -2232,6 +2890,54 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
       const more = document.createElement("p"); more.className = "eq-dict-count"; more.textContent = "Уточніть пошук, щоб побачити більше слів.";
       wrap.appendChild(more);
     }
+  }
+
+  function renderIdiomList(wrap){
+    renderModeTabs(wrap);
+    const kicker = document.createElement("p"); kicker.className = "eq-kicker"; kicker.textContent = "Англійська · рівень B1–C1";
+    const title = document.createElement("h1"); title.className = "eq-title"; title.textContent = "Ідіоми";
+    wrap.appendChild(kicker); wrap.appendChild(title);
+
+    const search = document.createElement("input"); search.type = "text"; search.className = "eq-search";
+    search.placeholder = "Пошук ідіоми англійською або українською…";
+    search.value = state.idiomQuery;
+    search.id = "eq-idiom-search";
+    search.oninput = (e)=>{ state.idiomQuery = e.target.value; render(); const el = document.getElementById("eq-idiom-search"); if(el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); } };
+    wrap.appendChild(search);
+
+    const q = state.idiomQuery.trim().toLowerCase();
+    const filtered = q ? IDIOMS.filter(it=> it.slice(0,4).some(s=> s.toLowerCase().indexOf(q)!==-1)) : IDIOMS;
+
+    const count = document.createElement("p"); count.className = "eq-dict-count"; count.textContent = filtered.length + " із " + IDIOMS.length + " ідіом";
+    wrap.appendChild(count);
+
+    const quizRow = document.createElement("div"); quizRow.className = "eq-btnrow"; quizRow.style.marginTop = "0"; quizRow.style.marginBottom = "18px";
+    const quizBtn = document.createElement("button"); quizBtn.className = "eq-btn-primary"; quizBtn.textContent = "Тест по ідіомах →";
+    quizBtn.onclick = ()=> startQuiz({slug:"idioms", label:"Ідіоми", items: IDIOM_ITEMS}, "idiomList");
+    quizRow.appendChild(quizBtn);
+    wrap.appendChild(quizRow);
+
+    if(!filtered.length){
+      const empty = document.createElement("p"); empty.className = "eq-dict-count"; empty.textContent = "Нічого не знайдено.";
+      wrap.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach(it=>{
+      const card = document.createElement("div"); card.className = "eq-idiom";
+      const head = document.createElement("div"); head.className = "eq-idiom-head";
+      const en = document.createElement("span"); en.className = "eq-idiom-en"; en.textContent = it[0];
+      const speakBtn = document.createElement("button"); speakBtn.className = "eq-study-speak"; speakBtn.textContent = "🔊"; speakBtn.title = "Прослухати";
+      speakBtn.onclick = ()=> speakEnglish(it[0].replace(/\s*\(.*?\)/g, ""));
+      head.appendChild(en); head.appendChild(speakBtn);
+      const ua = document.createElement("div"); ua.className = "eq-idiom-ua"; ua.textContent = it[1];
+      const ex = document.createElement("div"); ex.className = "eq-idiom-ex";
+      ex.appendChild(document.createTextNode(it[2]));
+      const exUa = document.createElement("i"); exUa.textContent = it[3];
+      ex.appendChild(exUa);
+      card.appendChild(head); card.appendChild(ua); card.appendChild(ex);
+      wrap.appendChild(card);
+    });
   }
 
   function renderReadingList(wrap){
