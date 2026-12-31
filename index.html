@@ -1171,19 +1171,26 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
     return {slug:"pos-"+g.tag, label:g.label, items};
   }).filter(t=>t.items.length);
 
+  // Split a translation into separate meanings, ignoring separators inside "(...)".
+  function meanings(ua){
+    return ua.split(/[;,](?![^(]*\))/).map(s=> s.trim()).filter(Boolean);
+  }
+  function meaningKey(s){ return s.toLowerCase().replace(/\(.*?\)/g, "").trim(); }
+
+  // One entry per spelling; later senses of the same word are appended to its translation.
   const DICTIONARY = (function(){
-    const seen = new Set();
-    const list = [];
+    const byKey = new Map();
     TOPICS.forEach(topic=>{
       topic.items.forEach(it=>{
         const key = it[0].toLowerCase();
-        if(seen.has(key)) return;
-        seen.add(key);
-        list.push(it);
+        const prev = byKey.get(key);
+        if(!prev){ byKey.set(key, it); return; }
+        const have = new Set(meanings(prev[1]).map(meaningKey));
+        const extra = meanings(it[1]).filter(m=> !have.has(meaningKey(m)));
+        if(extra.length) byKey.set(key, [prev[0], prev[1] + "; " + extra.join(", "), prev[2], prev[3]]);
       });
     });
-    list.sort((a,b)=> a[0].localeCompare(b[0]));
-    return list;
+    return Array.from(byKey.values()).sort((a,b)=> a[0].localeCompare(b[0]));
   })();
 
   const LEVEL_ORDER = {A1:0, A2:1, B1:2, B2:3, C1:4};
@@ -1737,8 +1744,11 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
     if(idx === -1) progress.favorites.push(id); else progress.favorites.splice(idx,1);
     saveProgress();
   }
+  // Everything that can be starred or missed: dictionary words and idioms.
+  // (IDIOM_ITEMS is declared below; these functions only run at render time.)
+  function allItems(){ return DICTIONARY.concat(IDIOM_ITEMS); }
   function favoriteItems(){
-    return DICTIONARY.filter(it=> progress.favorites.indexOf(wordId(it)) !== -1);
+    return allItems().filter(it=> progress.favorites.indexOf(wordId(it)) !== -1);
   }
   function recordMistake(it){
     const id = wordId(it);
@@ -1746,8 +1756,9 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
     saveProgress();
   }
   function mistakeItems(){
+    const pool = allItems();
     return Object.keys(progress.mistakes)
-      .map(id=> ({id, count: progress.mistakes[id], item: DICTIONARY.find(it=> wordId(it) === id)}))
+      .map(id=> ({id, count: progress.mistakes[id], item: pool.find(it=> wordId(it) === id)}))
       .filter(x=> x.item)
       .sort((a,b)=> b.count - a.count)
       .slice(0, 30)
@@ -2288,6 +2299,7 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
     score: 0,
     missed: [],
     answered: false,
+    picked: null,
     current: null,
     options: [],
     theoryIndex: 0
@@ -2345,7 +2357,8 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
     currentUtterance = u;
     // Android Chrome can silently drop speak() if it's called in the same
     // tick as cancel() — a short delay avoids that race.
-    setTimeout(()=>{ window.speechSynthesis.speak(u); }, 60);
+    clearTimeout(speakTimer);
+    speakTimer = setTimeout(()=>{ window.speechSynthesis.speak(u); }, 60);
   }
 
   // Slug must match the Python generator's slugify() exactly: strip
@@ -2356,35 +2369,37 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
     return slug || "word";
   }
   let currentAudioEl = null;
+  let speakTimer = null;
   function stopSpeech(){
+    clearTimeout(speakTimer);
     if("speechSynthesis" in window) window.speechSynthesis.cancel();
     currentUtterance = null;
     if(currentAudioEl){ currentAudioEl.pause(); currentAudioEl.currentTime = 0; currentAudioEl = null; }
   }
+  // Play an MP3, falling back to browser speech at most once, and only if this
+  // clip has not been stopped or replaced in the meantime.
+  function playClip(src, text){
+    const audio = new Audio(src);
+    currentAudioEl = audio;
+    const fallback = ()=>{
+      if(currentAudioEl !== audio) return;
+      currentAudioEl = null;
+      speakBrowser(text);
+    };
+    audio.addEventListener("ended", ()=>{ if(currentAudioEl === audio) currentAudioEl = null; });
+    audio.addEventListener("error", fallback);
+    audio.play().catch(fallback);
+  }
   function speakReadingText(readingItem){
     stopSpeech();
     const fullText = readingItem.en.join(" ");
-    if(state.voiceGender === "male"){
-      const audio = new Audio("audio_reading/" + audioSlug(readingItem.title) + ".mp3");
-      currentAudioEl = audio;
-      audio.addEventListener("ended", ()=>{ if(currentAudioEl === audio) currentAudioEl = null; });
-      audio.addEventListener("error", ()=>{ if(currentAudioEl === audio) currentAudioEl = null; speakBrowser(fullText); });
-      audio.play().catch(()=>{ if(currentAudioEl === audio) currentAudioEl = null; speakBrowser(fullText); });
-      return;
-    }
-    speakBrowser(fullText);
+    if(state.voiceGender === "male") playClip("audio_reading/" + audioSlug(readingItem.title) + ".mp3", fullText);
+    else speakBrowser(fullText);
   }
   function speakEnglish(text){
     stopSpeech();
-    if(state.voiceGender === "male"){
-      const audio = new Audio("audio/" + audioSlug(text) + ".mp3");
-      currentAudioEl = audio;
-      audio.addEventListener("ended", ()=>{ if(currentAudioEl === audio) currentAudioEl = null; });
-      audio.addEventListener("error", ()=>{ if(currentAudioEl === audio) currentAudioEl = null; speakBrowser(text); });
-      audio.play().catch(()=>{ if(currentAudioEl === audio) currentAudioEl = null; speakBrowser(text); });
-      return;
-    }
-    speakBrowser(text);
+    if(state.voiceGender === "male") playClip("audio/" + audioSlug(text) + ".mp3", text);
+    else speakBrowser(text);
   }
 
   const BLOCK_SIZE = 15;
@@ -2428,16 +2443,38 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
     const item = state.pool[state.index];
     state.current = item;
     state.answered = false;
-    const sourcePool = state.topic.items.length >= 4 ? state.topic.items : DICTIONARY;
-    const others = sourcePool.filter(it=>it!==item);
-    const distractors = shuffle(others).slice(0,3);
-    state.options = shuffle([item, ...distractors]);
+    state.picked = null;
+    state.options = shuffle([item, ...pickDistractors(item)]);
     render();
+  }
+
+  // Three wrong options that share neither spelling nor any meaning with the
+  // answer or with each other, so no two buttons can both be right.
+  function pickDistractors(item){
+    const words = new Set(), senses = new Set();
+    const claim = it=>{
+      words.add(it[0].toLowerCase());
+      meanings(it[1]).forEach(m=> senses.add(meaningKey(m)));
+    };
+    const clashes = it=> words.has(it[0].toLowerCase()) || meanings(it[1]).some(m=> senses.has(meaningKey(m)));
+    claim(item);
+    const fallbackPool = IDIOM_ITEMS.some(it=> wordId(it) === wordId(item)) ? IDIOM_ITEMS : DICTIONARY;
+    const out = [];
+    [state.topic.items, fallbackPool].forEach(source=>{
+      if(out.length === 3) return;
+      shuffle(source).forEach(it=>{
+        if(out.length === 3 || clashes(it)) return;
+        claim(it);
+        out.push(it);
+      });
+    });
+    return out;
   }
 
   function answer(opt){
     if(state.answered) return;
     state.answered = true;
+    state.picked = opt;
     const correct = opt === state.current;
     if(correct) state.score++;
     else { state.missed.push(state.current); recordMistake(state.current); }
@@ -2495,6 +2532,14 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
     {views:["idiomList"], label:"Ідіоми", go:"idiomList"},
     {views:["progress"], label:"Прогрес", go:"progress"}
   ];
+  // render() rebuilds the search box, so put focus and the caret back where they were.
+  function renderKeepingCaret(input){
+    const start = input.selectionStart, end = input.selectionEnd;
+    render();
+    const el = document.getElementById(input.id);
+    if(el){ el.focus(); el.setSelectionRange(start, end); }
+  }
+
   function renderModeTabs(wrap){
     const tabs = document.createElement("div"); tabs.className = "eq-tabs";
     MODE_TABS.forEach(t=>{
@@ -2611,7 +2656,7 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
     search.placeholder = "Пошук слова англійською або українською…";
     search.value = state.posQuery;
     search.id = "eq-pos-search";
-    search.oninput = (e)=>{ state.posQuery = e.target.value; render(); const el = document.getElementById("eq-pos-search"); if(el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); } };
+    search.oninput = (e)=>{ state.posQuery = e.target.value; renderKeepingCaret(e.target); };
     wrap.appendChild(search);
 
     const levelLabel = document.createElement("p"); levelLabel.className = "eq-missed-title"; levelLabel.textContent = "Рівень слів";
@@ -2744,9 +2789,12 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
       btn.disabled = state.answered;
       if(state.answered){
         if(opt === state.current) btn.classList.add("correct");
-        else if(btn.dataset.picked) btn.classList.add("wrong");
+        else if(opt === state.picked) btn.classList.add("wrong");
+        // UA → EN, wrong answer: show what each highlighted word means.
+        const missed = state.picked !== state.current;
+        if(!enFirst && missed && (opt === state.current || opt === state.picked)) btn.textContent = opt[0] + " — " + opt[1];
       }
-      btn.onclick = ()=>{ btn.dataset.picked = "1"; answer(opt); };
+      btn.onclick = ()=> answer(opt);
       opts.appendChild(btn);
     });
     wrap.appendChild(opts);
@@ -2856,7 +2904,7 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
     search.placeholder = "Пошук слова англійською або українською…";
     search.value = state.dictQuery;
     search.id = "eq-dict-search";
-    search.oninput = (e)=>{ state.dictQuery = e.target.value; render(); const el = document.getElementById("eq-dict-search"); if(el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); } };
+    search.oninput = (e)=>{ state.dictQuery = e.target.value; renderKeepingCaret(e.target); };
     wrap.appendChild(search);
 
     renderLevelToggle(wrap, state.dictLevel, (val)=>{ state.dictLevel = val; render(); });
@@ -2902,7 +2950,7 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
     search.placeholder = "Пошук ідіоми англійською або українською…";
     search.value = state.idiomQuery;
     search.id = "eq-idiom-search";
-    search.oninput = (e)=>{ state.idiomQuery = e.target.value; render(); const el = document.getElementById("eq-idiom-search"); if(el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); } };
+    search.oninput = (e)=>{ state.idiomQuery = e.target.value; renderKeepingCaret(e.target); };
     wrap.appendChild(search);
 
     const q = state.idiomQuery.trim().toLowerCase();
