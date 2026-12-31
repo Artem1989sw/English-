@@ -2075,6 +2075,25 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
 
   // ---------- theory data ----------
   const THEORY = [
+    {title:"Порядок слів у реченні", level:"A1", body:`
+      <p>Українською можна сказати «Кіт спіймав мишу», «Мишу спіймав кіт» — і всі все зрозуміють. Англійською переставиш слова — і вже миша ловить кота. Тут ролі визначає <b>місце в реченні</b>.</p>
+      <p>Головна схема: <b>хто → що робить → кого/що → де → коли</b>.</p>
+      <span class="eq-ex"><b>The cat caught a mouse.</b> <i>— Кіт спіймав мишу.</i></span>
+      <span class="eq-ex"><b>I read books at home in the evening.</b> <i>— Увечері я читаю книжки вдома.</i></span>
+      <details class="eq-why"><summary>Чому так суворо?</summary><p>В українській роль слова показує закінчення (кіт, кота, коту). Англійська закінчення майже розгубила, тож єдина підказка — порядок.</p></details>
+      <h4>Підмет обов'язковий</h4>
+      <p>«Холодно», «Треба йти» — в англійській так не можна: потрібен хтось або хоча б <b>it</b>.</p>
+      <span class="eq-ex"><b>It is cold.</b> <i>— Холодно.</i></span>
+      <h4>Куди поставити «коли»</h4>
+      <p>Зазвичай у кінець, але можна й на початок: <i>Yesterday I saw Tom.</i></p>
+      <div class="eq-trap">⚠️ Пастка: не розривай дієслово і те, на що воно спрямоване: не <i>I like very much coffee</i>, а <b>I like coffee very much</b>.</div>
+    `, quiz:[
+      ["Яке речення правильне?","She plays tennis on Sundays.|She on Sundays plays tennis.|Plays she tennis on Sundays.","Хто → що робить → що → коли."],
+      ["___ is raining.","It|There|Is","Підмет обов'язковий, для погоди це it."],
+      ["Яке речення правильне?","I like music very much.|I like very much music.|I very much music like.","Дієслово і додаток стоять разом."],
+      ["The dog bit the man. Хто вкусив?","собака|чоловік|невідомо","Той, хто перед дієсловом, виконує дію."]
+    ], build:[["Я читаю книжки вдома.","I read books at home"],["Вона дуже любить каву.","She likes coffee very much"]]},
+
     {title:"Дієслово to be (am/is/are)", level:"A1", body:`
       <p>Українською ми спокійно кажемо «Я студент» — без жодного дієслова. Англійська так не вміє: у кожному реченні <b>мусить бути дієслово</b>. Коли ніякої дії немає, його місце займає <b>to be</b> — «бути». Воно працює як знак «=»: я = студент.</p>
       <ul>
@@ -2564,6 +2583,144 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
       ["We need to ___ what happened.","find out|give up|run out","Дізнатися — find out."],
       ["I look forward to ___ from you.","hearing|hear|heard","Тут to — прийменник, тому -ing."]
     ], build:[["Я добре ладнаю з сестрою.","I get on well with my sister"]]}
+,
+    {title:"Наказовий спосіб і Let's", level:"A1", body:`
+      <p>Найпростіша форма в англійській: бери <b>дієслово без нічого</b> — і це вже прохання чи команда. Без «ти» й без закінчень.</p>
+      <span class="eq-ex"><b>Open the window, please.</b> <i>— Відчини вікно, будь ласка.</i></span>
+      <span class="eq-ex"><b>Don't touch it!</b> <i>— Не чіпай!</i></span>
+      <span class="eq-ex"><b>Be careful.</b> <i>— Будь обережний.</i></span>
+      <h4>Let's — «давай разом»</h4>
+      <span class="eq-ex"><b>Let's go for a walk.</b> <i>— Ходімо прогуляємось.</i></span>
+      <p>Заперечення: <b>Let's not</b> argue.</p>
+      <details class="eq-why"><summary>Чи не звучить це грубо?</summary><p>Може. Англійці часто пом'якшують: додають <b>please</b> або перетворюють наказ на питання: <i>Could you open the window?</i> Інструкції й рецепти — виняток, там наказова форма звичайна.</p></details>
+      <div class="eq-trap">⚠️ Пастка: заперечення — <b>Don't be late</b>, а не <i>Not be late</i>.</div>
+    `, quiz:[
+      ["___ quiet, please.","Be|Are|Being","Наказ починається з базової форми."],
+      ["___ run here!","Don't|Not|No","Заборона — don't."],
+      ["Let's ___ a film.","watch|to watch|watching","Після let's — без to."],
+      ["Як найввічливіше попросити?","Could you pass the salt?|Pass the salt!|You pass the salt.","Питання звучить м'якше за наказ."]
+    ], build:[["Ходімо додому.","Let's go home"],["Не забудь свій квиток.","Don't forget your ticket"]]},
+
+    {title:"Have got / has got — «у мене є»", level:"A1", body:`
+      <p>«У мене є собака» англійською — це «я маю»: <b>I have got a dog</b>. Те саме означає й просте <b>I have a dog</b>. Have got більш розмовне, особливо у британців.</p>
+      <ul>
+        <li><b>I / you / we / they have got</b> ('ve got)</li>
+        <li><b>he / she / it has got</b> ('s got)</li>
+      </ul>
+      <span class="eq-ex"><b>She has got green eyes.</b> <i>— У неї зелені очі.</i></span>
+      <span class="eq-ex"><b>Have you got a pen?</b> <i>— У тебе є ручка?</i></span>
+      <span class="eq-ex"><b>We haven't got much time.</b> <i>— У нас мало часу.</i></span>
+      <details class="eq-why"><summary>Навіщо тут got, якщо є have?</summary><p>Got колись означало «отримав»: «я отримав і тепер маю». Зміст стерся, а слово лишилось, бо коротке I've без нього губиться у вимові.</p></details>
+      <div class="eq-trap">⚠️ Пастка: не змішуй дві системи: <i>Do you have got?</i> — помилка. Або <b>Have you got…?</b>, або <b>Do you have…?</b></div>
+    `, quiz:[
+      ["He ___ got two sisters.","has|have|is","З he — has."],
+      ["___ you got a car?","Have|Do|Are","У have got питання починає have."],
+      ["Do you ___ a bike?","have|have got|has","З do — просто have."],
+      ["I ___ got any money.","haven't|don't|am not","Заперечення — haven't got."]
+    ], build:[["У мене є маленький пес.","I have got a small dog"]]},
+
+    {title:"Прислівники: -ly, good і well", level:"A2", body:`
+      <p>Прикметник описує <b>кого чи що</b>, прислівник — <b>як це робиться</b>.</p>
+      <span class="eq-ex"><b>She is a careful driver.</b> <i>— Вона обережна водійка.</i></span>
+      <span class="eq-ex"><b>She drives carefully.</b> <i>— Вона водить обережно.</i></span>
+      <p>Найчастіше досить додати <b>-ly</b>: <i>slow → slowly, easy → easily</i>.</p>
+      <h4>Особливі</h4>
+      <p><i>good → well</i>, а <b>fast, hard, late, early</b> не змінюються.</p>
+      <span class="eq-ex"><b>He speaks English very well.</b> <i>— Він дуже добре говорить англійською.</i></span>
+      <span class="eq-ex"><b>They work hard.</b> <i>— Вони наполегливо працюють.</i></span>
+      <details class="eq-why"><summary>Чому «I feel good», а не «well»?</summary><p>Після feel, look, sound, taste описуємо не дію, а стан — тобто тебе самого, тому потрібен прикметник: <i>It smells nice.</i> <i>I feel well</i> теж кажуть, але well тут означає «здоровий».</p></details>
+      <div class="eq-trap">⚠️ Пастка: <b>hardly</b> — зовсім не «наполегливо», а «ледве»: <i>I hardly know him.</i></div>
+    `, quiz:[
+      ["Please speak ___.","slowly|slow|slowness","Як говорити? — повільно."],
+      ["She sings ___.","well|good|goodly","Дію описує well."],
+      ["This soup tastes ___.","good|well|goodly","Після taste — прикметник."],
+      ["He runs very ___.","fast|fastly|faster than","Fast не змінюється."]
+    ], build:[["Він дуже добре готує.","He cooks very well"]]},
+
+    {title:"Have to, may, might", level:"A2", body:`
+      <p>Три корисні способи сказати «мушу» і «можливо».</p>
+      <h4>have to — змушують обставини</h4>
+      <span class="eq-ex"><b>I have to get up at six.</b> <i>— Мені доводиться вставати о шостій.</i></span>
+      <p>Це звичайне дієслово: <i>she has to, do you have to, I had to</i>.</p>
+      <h4>may і might — «може бути»</h4>
+      <span class="eq-ex"><b>It may rain later.</b> <i>— Пізніше може піти дощ.</i></span>
+      <span class="eq-ex"><b>I might come, but I'm not sure.</b> <i>— Може, прийду, але не певен.</i></span>
+      <p><b>May I…?</b> — дуже ввічливий дозвіл.</p>
+      <details class="eq-why"><summary>Чим have to відрізняється від must?</summary><p><b>Must</b> — частіше твоє власне переконання: <i>I must call mum.</i> <b>Have to</b> — правило чи обставини ззовні: <i>I have to wear a uniform.</i> У розмові межа нечітка. А в минулому є тільки <b>had to</b>.</p></details>
+      <div class="eq-trap">⚠️ Пастка: після may і might не буває to: <b>He might know</b>.</div>
+    `, quiz:[
+      ["She ___ to work on Saturdays.","has|have|must","Have to змінюється за особами."],
+      ["Yesterday I ___ stay late.","had to|must|have to","Минуле — had to."],
+      ["Take an umbrella, it ___ rain.","might|has|is","Можливість — might."],
+      ["___ I come in?","May|Am|Have","Ввічливий дозвіл."]
+    ], build:[["Тобі доводиться працювати вдома?","Do you have to work at home"]]},
+
+    {title:"Too і enough", level:"A2", body:`
+      <p><b>too</b> — занадто, і це проблема. <b>enough</b> — достатньо.</p>
+      <span class="eq-ex"><b>This coffee is too hot.</b> <i>— Ця кава занадто гаряча.</i></span>
+      <span class="eq-ex"><b>He isn't old enough to drive.</b> <i>— Він ще замалий, щоб водити.</i></span>
+      <span class="eq-ex"><b>We have enough chairs.</b> <i>— У нас досить стільців.</i></span>
+      <h4>Де стоїть</h4>
+      <p><b>too + прикметник</b>, <b>прикметник + enough</b>, але <b>enough + іменник</b>.</p>
+      <details class="eq-why"><summary>Чому too — не те саме, що very?</summary><p><i>Very expensive</i> — дорого, але, може, куплю. <i>Too expensive</i> — дорожче, ніж можу собі дозволити: не куплю.</p></details>
+      <p>З іменниками: <b>too much</b> (noise), <b>too many</b> (people).</p>
+      <div class="eq-trap">⚠️ Пастка: не <i>enough old</i>, а <b>old enough</b>.</div>
+    `, quiz:[
+      ["I can't lift it. It's ___ heavy.","too|enough|very much","Заважає — too."],
+      ["Is the room ___?","big enough|enough big|too enough","Прикметник + enough."],
+      ["There are ___ cars in the city.","too many|too much|too","Cars можна порахувати."],
+      ["I don't have ___ money.","enough|too|enough of","Enough + іменник."]
+    ], build:[["Цей чай занадто гарячий.","This tea is too hot"]]},
+
+    {title:"Present Perfect Continuous", level:"B1", body:`
+      <p>Коли щось <b>почалося раніше й досі триває</b>, і ти хочеш підкреслити сам процес.</p>
+      <p>Формула: <b>have / has been + дієслово-ing</b>.</p>
+      <span class="eq-ex"><b>I have been waiting for an hour.</b> <i>— Я чекаю вже годину.</i></span>
+      <span class="eq-ex"><b>It has been raining since morning.</b> <i>— Дощ іде з самого ранку.</i></span>
+      <span class="eq-ex"><b>How long have you been learning English?</b> <i>— Скільки ти вже вчиш англійську?</i></span>
+      <h4>Видно наслідок</h4>
+      <span class="eq-ex"><b>You're red. Have you been running?</b> <i>— Ти червоний. Ти бігав?</i></span>
+      <details class="eq-why"><summary>Чим це відрізняється від Present Perfect?</summary><p><i>I've been painting the room</i> — про заняття, кімната може бути ще не готова. <i>I've painted the room</i> — про результат: готово.</p></details>
+      <div class="eq-trap">⚠️ Пастка: know, like, have (мати) не люблять -ing: <b>I've known her for years</b>.</div>
+    `, quiz:[
+      ["She has ___ since nine.","been working|working|be working","Have/has been + -ing."],
+      ["I've ___ him for ten years.","known|been knowing|knowing","Know — стан."],
+      ["We've been driving ___ three hours.","for|since|from","Тривалість — for."],
+      ["I've ___ five emails today.","written|been writing|writing","Є кількість — це результат."]
+    ], build:[["Я чекаю на тебе з обіду.","I have been waiting for you since lunch"]]},
+
+    {title:"Past Perfect — минуле перед минулим", level:"B1", body:`
+      <p>Коли в минулій історії треба показати, що одна подія <b>сталася ще раніше</b> за іншу.</p>
+      <p>Формула: <b>had + третя форма</b>, для всіх осіб однакова.</p>
+      <span class="eq-ex"><b>When we arrived, the film had started.</b> <i>— Коли ми прийшли, фільм уже почався.</i></span>
+      <span class="eq-ex"><b>I was hungry because I hadn't eaten.</b> <i>— Я був голодний, бо не поїв.</i></span>
+      <details class="eq-why"><summary>Чому не обійтися Past Simple?</summary><p><i>When we arrived, the film started</i> — ми прийшли, і тоді фільм почався (встигли!). <i>…had started</i> — почався без нас. Один had міняє всю історію.</p></details>
+      <h4>Коли не потрібен</h4>
+      <p>Якщо події йдуть по порядку, досить Past Simple: <i>I woke up, got dressed and left.</i></p>
+      <div class="eq-trap">⚠️ Пастка: had — це «ще раніше», а не просто «дуже давно». Потрібна друга минула подія чи момент.</div>
+    `, quiz:[
+      ["The train ___ before I got to the station.","had left|has left|leaves","Поїзд пішов раніше."],
+      ["She didn't want lunch. She ___ already eaten.","had|has|was","Раніше за минулий момент."],
+      ["I recognised him: I ___ him before.","had seen|have seen|was seeing","Бачив ще до того."],
+      ["I came home, ate and ___ to bed.","went|had gone|have gone","Події по порядку."]
+    ], build:[["Він пішов до того, як я подзвонив.","He had left before I called"]]},
+
+    {title:"Другий умовний спосіб (Second Conditional)", level:"B1", body:`
+      <p>Це час для <b>мрій і фантазій</b>: «якби я був…». Зараз це не так і навряд чи станеться.</p>
+      <p>Формула: <b>If + Past Simple, … would + дієслово</b>.</p>
+      <span class="eq-ex"><b>If I had a million, I would travel.</b> <i>— Якби я мав мільйон, я б подорожував.</i></span>
+      <span class="eq-ex"><b>I would help you if I knew how.</b> <i>— Я б допоміг, якби знав як.</i></span>
+      <span class="eq-ex"><b>If I were you, I would rest.</b> <i>— На твоєму місці я б відпочив.</i></span>
+      <details class="eq-why"><summary>Чому минулий час, якщо мова про зараз?</summary><p>Минулий тут означає не «колись», а «далеко від реальності». В українській так само: «якби я <b>мав</b>» — дієслово в минулій формі, а мова про сьогодні.</p></details>
+      <h4>First чи Second?</h4>
+      <p><i>If I win, I'll…</i> — вважаю це можливим. <i>If I won, I would…</i> — просто фантазую.</p>
+      <div class="eq-trap">⚠️ Пастка: після if не став would: не <i>If I would have</i>, а <b>If I had</b>.</div>
+    `, quiz:[
+      ["If I ___ a bird, I would fly.","were|am|would be","Уявна ситуація: were."],
+      ["If she had time, she ___ more.","would read|will read|reads","Наслідок — would."],
+      ["What would you do if you ___ your job?","lost|will lose|would lose","Після if — минулий."],
+      ["If I ___ you, I'd say sorry.","were|am|will be","Стала фраза If I were you."]
+    ], build:[["На твоєму місці я б залишився.","If I were you I would stay"]]}
   ];
   THEORY.sort(byLevel);
 
