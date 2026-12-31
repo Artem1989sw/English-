@@ -119,6 +119,28 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
 .eq-idiom-ua{ font-size:15px; color:var(--ink); margin-top:3px; }
 .eq-idiom-ex{ font-size:13.5px; line-height:1.5; color:var(--muted); margin-top:8px; padding-top:8px; border-top:1px dashed var(--line); }
 .eq-idiom-ex i{ display:block; font-style:normal; margin-top:2px; }
+.eq-theory-article h4{ font-family:"Helvetica Neue",Arial,sans-serif; font-size:16px; color:var(--navy); margin:22px 0 8px; }
+.eq-why, .eq-trap{ font-family:"Helvetica Neue",Arial,sans-serif; font-size:15px; line-height:1.6; border:1px solid var(--line); background:var(--card); padding:10px 14px; margin:0 0 12px; }
+.eq-why summary{ cursor:pointer; font-weight:600; color:var(--navy); }
+.eq-why p{ margin:10px 0 0; }
+.eq-trap{ border-left:4px solid var(--bad); }
+.eq-theory-article .eq-ex{ position:relative; padding-right:46px; cursor:default; line-height:1.55; font-family:"Helvetica Neue",Arial,sans-serif; }
+.eq-theory-article .eq-ex > .eq-study-speak{ position:absolute; right:8px; top:6px; }
+.eq-theory-article.hide-ua .eq-ex{ cursor:pointer; }
+.eq-theory-article.hide-ua .eq-ex:not(.shown) i{ filter:blur(5px); user-select:none; }
+.eq-ex-toggle{ margin:0 0 16px; flex:0 0 auto; }
+.eq-practice{ font-family:"Helvetica Neue",Arial,sans-serif; border-top:1px solid var(--line); margin-top:26px; padding-top:6px; }
+.eq-practice h3{ color:var(--navy); font-size:19px; }
+.eq-task{ background:var(--card); border:1px solid var(--line); padding:14px; margin-bottom:12px; }
+.eq-task-q{ font-size:16px; margin:0 0 10px; }
+.eq-task .eq-options{ margin-bottom:0; }
+.eq-feedback{ font-size:14.5px; line-height:1.55; margin:10px 0 0; color:var(--muted); }
+.eq-feedback.ok{ color:var(--good); }
+.eq-feedback.no{ color:var(--bad); }
+.eq-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+.eq-answer-line{ min-height:46px; border-bottom:2px dashed var(--line); padding-bottom:8px; }
+.eq-chip{ font-family:inherit; font-size:15px; background:var(--card-alt); color:var(--ink); border:1px solid var(--line); border-radius:16px; padding:7px 13px; cursor:pointer; }
+.eq-chip:disabled{ cursor:default; }
 </style>
 </head>
 <body>
@@ -2054,226 +2076,494 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
   // ---------- theory data ----------
   const THEORY = [
     {title:"Дієслово to be (am/is/are)", level:"A1", body:`
-      <p>Дієслово <b>to be</b> — найважливіше дієслово в англійській мові. Воно змінюється залежно від займенника:</p>
+      <p>Українською ми спокійно кажемо «Я студент» — без жодного дієслова. Англійська так не вміє: у кожному реченні <b>мусить бути дієслово</b>. Коли ніякої дії немає, його місце займає <b>to be</b> — «бути». Воно працює як знак «=»: я = студент.</p>
       <ul>
-        <li><b>I am</b> (I'm) — я є</li>
+        <li><b>I am</b> (I'm)</li>
         <li><b>he / she / it is</b> (he's, she's, it's)</li>
         <li><b>you / we / they are</b> (you're, we're, they're)</li>
       </ul>
       <span class="eq-ex"><b>I am a student.</b> <i>— Я студент.</i></span>
-      <span class="eq-ex"><b>She is happy.</b> <i>— Вона щаслива.</i></span>
-      <p>Заперечення утворюється додаванням <b>not</b>: <i>I am not</i>, <i>he is not (isn't)</i>, <i>they are not (aren't)</i>.</p>
-      <p>Питання: змінюємо порядок слів — <b>Are you tired?</b>, <b>Is he at home?</b></p>
-    `},
+      <span class="eq-ex"><b>She is at work.</b> <i>— Вона на роботі.</i></span>
+      <span class="eq-ex"><b>We are hungry.</b> <i>— Ми голодні.</i></span>
+      <h4>Коли воно потрібне</h4>
+      <p>Хто ти (I'm a doctor), який (It's cold), де (They're at home), скільки років (I'm twenty).</p>
+      <details class="eq-why"><summary>Чому «I am 20», а не «I have 20 years»?</summary><p>В англійській вік — це не те, що ти «маєш», а те, яким ти <b>є</b>. Так само з голодом, холодом і страхом: <i>I'm hungry, I'm cold, I'm afraid</i>.</p></details>
+      <h4>Заперечення і питання</h4>
+      <p>To be — самостійне: помічники йому не потрібні. Щоб заперечити, додай <b>not</b>. Щоб запитати, постав його наперед.</p>
+      <span class="eq-ex"><b>He isn't angry.</b> <i>— Він не злий.</i></span>
+      <span class="eq-ex"><b>Are you tired?</b> <i>— Ти втомився?</i></span>
+      <div class="eq-trap">⚠️ Пастка: не кажи <i>Do you are tired?</i> З to be слово <b>do</b> не потрібне.</div>
+    `, quiz:[
+      ["My parents ___ at home.","are|is|am","My parents — це they, а з they вживаємо are."],
+      ["I ___ twenty years old.","am|have|is","Вік передається через to be."],
+      ["___ she your sister?","Is|Does|Are","З she — is, і в питанні воно стоїть першим."],
+      ["It ___ cold today.","is|are|am","Про погоду кажемо it is."]
+    ], build:[["Ти дуже втомився?","Are you very tired"],["Мій брат не вдома.","My brother is not at home"]]},
+
     {title:"Present Simple — теперішній простий час", level:"A1", body:`
-      <p>Використовується для звичок, фактів і розкладу.</p>
-      <ul>
-        <li>Стверджувальна форма: <b>I / you / we / they + дієслово</b>; <b>he / she / it + дієслово + -s</b></li>
-        <li>Заперечення: <b>don't / doesn't + дієслово</b></li>
-        <li>Питання: <b>Do / Does + підмет + дієслово?</b></li>
-      </ul>
-      <span class="eq-ex"><b>I work every day.</b> <i>— Я працюю щодня.</i></span>
-      <span class="eq-ex"><b>She doesn't like coffee.</b> <i>— Вона не любить каву.</i></span>
-      <span class="eq-ex"><b>Do you speak English?</b> <i>— Ти розмовляєш англійською?</i></span>
-      <p>Слова-маркери: always, usually, often, sometimes, never, every day.</p>
-    `},
+      <p>Це час для того, що <b>відбувається взагалі</b>: звички, факти, розклад. Не «зараз, у цю секунду», а «так заведено».</p>
+      <span class="eq-ex"><b>I drink coffee every morning.</b> <i>— Я щоранку п'ю каву.</i></span>
+      <span class="eq-ex"><b>Water boils at 100 degrees.</b> <i>— Вода кипить при 100 градусах.</i></span>
+      <span class="eq-ex"><b>The train leaves at six.</b> <i>— Потяг відходить о шостій.</i></span>
+      <h4>Та сама буква -s</h4>
+      <p>З <b>he / she / it</b> дієслово отримує <b>-s</b>: <i>I work → she works</i>. Після -o, -ch, -sh, -ss, -x додаємо -es: <i>goes, watches</i>. І окремо: <i>have → has</i>.</p>
+      <details class="eq-why"><summary>Навіщо взагалі це -s?</summary><p>Це залишок старої англійської, де кожна особа мала своє закінчення, як в українській (працюю, працюєш, працює). Майже всі зникли, а одне вижило — для третьої особи.</p></details>
+      <h4>Помічник do / does</h4>
+      <p>Звичайне дієслово саме не вміє заперечувати чи питати, тому кличе на допомогу <b>do</b> (або <b>does</b> для he/she/it).</p>
+      <span class="eq-ex"><b>She doesn't eat meat.</b> <i>— Вона не їсть м'яса.</i></span>
+      <span class="eq-ex"><b>Do you live here?</b> <i>— Ти тут живеш?</i></span>
+      <div class="eq-trap">⚠️ Пастка: <i>She doesn't eats</i> — помилка. Буква -s уже «переїхала» у does, тому далі дієслово чисте: <b>She doesn't eat</b>.</div>
+      <p>Слова-підказки: <i>always, usually, often, sometimes, never, every day</i>. Вони стоять перед дієсловом: <i>I often cook.</i></p>
+    `, quiz:[
+      ["He ___ in a bank.","works|work|is work","З he дієслово отримує -s."],
+      ["___ your sister speak French?","Does|Do|Is","Your sister — це she, тому does."],
+      ["They ___ like fish.","don't|doesn't|aren't","З they — don't."],
+      ["My dad ___ TV in the evening.","watches|watchs|watch","Після -ch додаємо -es."]
+    ], build:[["Вона не любить каву.","She does not like coffee"],["Де ти працюєш?","Where do you work"]]},
+
     {title:"Present Continuous — теперішній тривалий час", level:"A1", body:`
-      <p>Використовується для дій, які відбуваються прямо зараз, або запланованих подій у майбутньому.</p>
-      <p>Форма: <b>am / is / are + дієслово + -ing</b></p>
-      <span class="eq-ex"><b>I am reading a book now.</b> <i>— Я зараз читаю книгу.</i></span>
-      <span class="eq-ex"><b>They are not watching TV.</b> <i>— Вони не дивляться телевізор.</i></span>
-      <span class="eq-ex"><b>Is she working today?</b> <i>— Вона працює сьогодні?</i></span>
-      <p>Слова-маркери: now, at the moment, right now, today, Look!, Listen!</p>
-    `},
+      <p>Уяви, що ти знімаєш відео. Усе, що <b>рухається в кадрі просто зараз</b>, — це Present Continuous.</p>
+      <p>Формула: <b>am / is / are + дієслово-ing</b>.</p>
+      <span class="eq-ex"><b>I am cooking dinner.</b> <i>— Я (зараз) готую вечерю.</i></span>
+      <span class="eq-ex"><b>Look, it's snowing!</b> <i>— Глянь, іде сніг!</i></span>
+      <h4>Не тільки «цієї секунди»</h4>
+      <p>Ще це тимчасові справи (<i>I'm living with my friend this month</i>) і домовленості на майбутнє, коли все вже вирішено.</p>
+      <span class="eq-ex"><b>We are meeting Tom on Friday.</b> <i>— Ми зустрічаємося з Томом у п'ятницю.</i></span>
+      <details class="eq-why"><summary>Чим це відрізняється від Present Simple?</summary><p><i>I work in a shop</i> — це моя робота взагалі. <i>I'm working</i> — я зайнятий саме зараз, не відволікай. Перше — про стиль життя, друге — про момент.</p></details>
+      <h4>Дрібниці написання</h4>
+      <p><i>make → making</i> (e зникає), <i>run → running</i>, <i>sit → sitting</i> (приголосна подвоюється).</p>
+      <div class="eq-trap">⚠️ Пастка: дієслова <b>know, like, want, love, understand</b> зазвичай не мають -ing, бо це стани, а не дії. Кажемо <b>I want tea</b>, а не <i>I'm wanting tea</i>.</div>
+    `, quiz:[
+      ["Be quiet! The baby ___.","is sleeping|sleeps|sleep","Дія відбувається зараз."],
+      ["I ___ what you mean.","understand|am understanding|is understand","Understand — стан, без -ing."],
+      ["She usually ___ tea, but today she ___ coffee.","drinks, is drinking|is drinking, drinks|drink, drinking","Звичка — Simple, виняток саме сьогодні — Continuous."],
+      ["Are they ___ football now?","playing|play|plays","Після are потрібна форма -ing."]
+    ], build:[["Що ти робиш?","What are you doing"],["Вони зараз не дивляться телевізор.","They are not watching TV now"]]},
+
     {title:"Past Simple — минулий простий час", level:"A2", body:`
-      <p>Використовується для завершених дій у минулому.</p>
-      <ul>
-        <li>Правильні дієслова: +<b>-ed</b> (work → worked, play → played)</li>
-        <li>Неправильні дієслова мають окрему форму (go → went, see → saw, have → had)</li>
-        <li>Заперечення: <b>did not (didn't) + дієслово</b> (базова форма)</li>
-        <li>Питання: <b>Did + підмет + дієслово?</b></li>
-      </ul>
-      <span class="eq-ex"><b>I visited Paris last year.</b> <i>— Я відвідав Париж торік.</i></span>
-      <span class="eq-ex"><b>She didn't call me.</b> <i>— Вона мені не дзвонила.</i></span>
-      <span class="eq-ex"><b>Did you see that film?</b> <i>— Ти бачив цей фільм?</i></span>
-      <p>Слова-маркери: yesterday, last week/year, ago, in 2015.</p>
-    `},
+      <p>Час для <b>закінченої історії</b>: сталося тоді-то і все. Учора, минулого тижня, у 2015 році — це сюди.</p>
+      <h4>Дві групи дієслів</h4>
+      <p>Правильні просто отримують <b>-ed</b>: <i>work → worked, live → lived, study → studied, stop → stopped</i>. Неправильні живуть за своїми правилами: <i>go → went, see → saw, buy → bought, have → had</i>.</p>
+      <span class="eq-ex"><b>I visited my grandma yesterday.</b> <i>— Учора я відвідав бабусю.</i></span>
+      <span class="eq-ex"><b>We went to the sea last summer.</b> <i>— Минулого літа ми їздили на море.</i></span>
+      <details class="eq-why"><summary>Чому найуживаніші дієслова — неправильні?</summary><p>Саме тому, що вживаються постійно. Їхні старі форми так часто звучали, що люди не «вирівняли» їх під загальне правило. Добра новина: найчастіші ти швидко запам'ятаєш із практики.</p></details>
+      <h4>Помічник did</h4>
+      <p>У запереченнях і питаннях з'являється <b>did</b> — одне для всіх осіб. Воно забирає минулий час на себе, а основне дієслово повертається в початкову форму.</p>
+      <span class="eq-ex"><b>She didn't call me.</b> <i>— Вона мені не подзвонила.</i></span>
+      <span class="eq-ex"><b>Did you see that film?</b> <i>— Ти бачив той фільм?</i></span>
+      <div class="eq-trap">⚠️ Пастка: <i>Did you went?</i> — два минулих одразу. Правильно: <b>Did you go?</b></div>
+    `, quiz:[
+      ["We ___ a new car last month.","bought|buyed|buy","Buy — неправильне: bought."],
+      ["Did she ___ you?","help|helped|helps","Після did — початкова форма."],
+      ["I ___ sleep well last night.","didn't|don't|wasn't","Минуле заперечення — didn't."],
+      ["He ___ at the door and left.","stopped|stoped|stop","Коротка голосна: приголосна подвоюється."]
+    ], build:[["Куди ти ходив учора?","Where did you go yesterday"],["Вона мені не подзвонила.","She did not call me"]]},
+
     {title:"Артиклі a / an / the", level:"A1", body:`
-      <p><b>a / an</b> — неозначений артикль, вживається з обчислюваними іменниками в однині, коли предмет називається вперше або не конкретизується.</p>
+      <p>Секрет простий: <b>a</b> = «якийсь, один із багатьох», <b>the</b> = «той самий, ти знаєш який».</p>
+      <span class="eq-ex"><b>I saw a dog. The dog was huge.</b> <i>— Я бачив (якогось) пса. (Той) пес був величезний.</i></span>
+      <h4>a чи an?</h4>
+      <p>Вирішує <b>звук</b>, а не буква: <i>a car, a university</i> (звучить «ю»), але <i>an apple, an hour</i> (h не чути).</p>
+      <details class="eq-why"><summary>Чому взагалі an?</summary><p>Щоб язик не спотикався: «a apple» — два голосні поспіль, вимовляти незручно. Буква n з'єднує їх. До речі, a/an походить від слова <b>one</b> — тому воно тільки для одного предмета.</p></details>
+      <h4>Коли the</h4>
       <ul>
-        <li><b>a</b> — перед приголосним звуком: <i>a book, a car</i></li>
-        <li><b>an</b> — перед голосним звуком: <i>an apple, an hour</i></li>
+        <li>уже згадували: <i>the dog</i></li>
+        <li>він один такий: <i>the sun, the moon, the internet</i></li>
+        <li>зрозуміло з ситуації: <i>Close the door</i> (ті, що перед нами)</li>
       </ul>
-      <p><b>the</b> — означений артикль, коли предмет вже відомий обом співрозмовникам, єдиний у своєму роді, або згадувався раніше.</p>
-      <span class="eq-ex"><b>I have a dog. The dog is black.</b> <i>— У мене є собака. Собака чорна.</i></span>
-      <p>Артикль не вживається з незлічуваними іменниками у загальному значенні (water, love) та більшістю власних назв.</p>
-    `},
+      <h4>Коли нічого</h4>
+      <p>Про речі взагалі, у множині чи незлічувані: <i>I love music. Cats are funny.</i> Також більшість імен, міст і країн: <i>Anna, Kyiv, Poland</i>.</p>
+      <div class="eq-trap">⚠️ Пастка: професія завжди з артиклем: <b>She is a nurse</b>, а не <i>She is nurse</i>.</div>
+    `, quiz:[
+      ["My brother is ___ engineer.","an|a|the","Професія + голосний звук: an."],
+      ["Can you open ___ window, please?","the|a|an","Обидва розуміють, про яке вікно мова."],
+      ["I waited for ___ hour.","an|a|the","H у hour не вимовляється."],
+      ["___ sun is very bright today.","The|A|An","Сонце одне."]
+    ], build:[["Вона лікарка.","She is a doctor"],["Зачини двері, будь ласка.","Close the door please"]]},
+
     {title:"Множина іменників", level:"A1", body:`
-      <p>Більшість іменників утворюють множину додаванням <b>-s</b>: book → books, car → cars.</p>
+      <p>Базове правило щедре: додай <b>-s</b> — і готово: <i>book → books, car → cars</i>.</p>
       <ul>
-        <li>Після -s, -sh, -ch, -x, -o додається <b>-es</b>: box → boxes, watch → watches</li>
-        <li>Після приголосної + y: y → ies: city → cities</li>
-        <li>Винятки: man → men, woman → women, child → children, foot → feet, tooth → teeth, person → people</li>
+        <li>Після -s, -ss, -sh, -ch, -x і часто -o: <b>-es</b> — <i>box → boxes, watch → watches, tomato → tomatoes</i></li>
+        <li>Приголосна + y → <b>ies</b>: <i>city → cities</i> (але <i>day → days</i>)</li>
+        <li>-f / -fe часто → <b>ves</b>: <i>knife → knives, leaf → leaves</i></li>
       </ul>
-      <span class="eq-ex"><b>There are three children in the room.</b> <i>— У кімнаті троє дітей.</i></span>
-    `},
+      <details class="eq-why"><summary>Навіщо -es після box чи watch?</summary><p>Спробуй вимовити «boxs» — звуки злипаються. Голосний між ними додає окремий склад: бок-сиз.</p></details>
+      <h4>Бунтарі</h4>
+      <p><i>man → men, woman → women, child → children, foot → feet, tooth → teeth, mouse → mice, person → people</i>. А <i>sheep</i> і <i>fish</i> зазвичай не змінюються.</p>
+      <span class="eq-ex"><b>Three children are playing.</b> <i>— Троє дітей граються.</i></span>
+      <span class="eq-ex"><b>My feet are cold.</b> <i>— У мене замерзли ноги (стопи).</i></span>
+      <div class="eq-trap">⚠️ Пастка: <b>money, information, advice, news</b> не мають множини. Кажемо <b>some advice</b>, а не <i>advices</i>.</div>
+    `, quiz:[
+      ["one city — two ___","cities|citys|cityes","Приголосна + y → ies."],
+      ["one woman — three ___","women|womans|womens","Особлива форма."],
+      ["There are five ___ in the room.","people|persons are|peoples","Множина від person зазвичай people."],
+      ["He gave me some good ___.","advice|advices|an advice","Advice — незлічуване."]
+    ], build:[["Діти граються в саду.","The children are playing in the garden"]]},
+
     {title:"Займенники", level:"A1", body:`
-      <p>Особові займенники (підмет): I, you, he, she, it, we, they.</p>
-      <p>Об'єктні займенники (додаток): me, you, him, her, it, us, them.</p>
-      <p>Присвійні прикметники: my, your, his, her, its, our, their.</p>
-      <p>Присвійні займенники: mine, yours, his, hers, ours, theirs.</p>
-      <span class="eq-ex"><b>This is my book. It is mine.</b> <i>— Це моя книга. Вона моя.</i></span>
-      <span class="eq-ex"><b>She gave the ball to him.</b> <i>— Вона віддала м'яч йому.</i></span>
-    `},
+      <p>Один і той самий «персонаж» виглядає по-різному залежно від ролі в реченні.</p>
+      <ul>
+        <li><b>Хто робить:</b> I, you, he, she, it, we, they</li>
+        <li><b>Кому / кого:</b> me, you, him, her, it, us, them</li>
+        <li><b>Чий (+ іменник):</b> my, your, his, her, its, our, their</li>
+        <li><b>Чий (сам):</b> mine, yours, his, hers, ours, theirs</li>
+      </ul>
+      <span class="eq-ex"><b>She knows him.</b> <i>— Вона його знає.</i></span>
+      <span class="eq-ex"><b>This is my bag. The black one is yours.</b> <i>— Це моя сумка. Чорна — твоя.</i></span>
+      <details class="eq-why"><summary>Чому порядок і форма такі важливі?</summary><p>В українській відмінки дозволяють міняти слова місцями. В англійській відмінків майже немає, тому роль показують місце в реченні та форма займенника: до дієслова — <i>I</i>, після нього — <i>me</i>.</p></details>
+      <h4>Про it</h4>
+      <p><b>It</b> — для речей, а також «пустий» підмет, коли говоримо про погоду чи час: <i>It's late. It's raining.</i> Без нього англійське речення розсиплеться.</p>
+      <div class="eq-trap">⚠️ Пастка: <b>its</b> = «його (про річ)», <b>it's</b> = «it is».</div>
+    `, quiz:[
+      ["Call ___ tomorrow.","me|I|my","Після дієслова — форма «кого»."],
+      ["Is this pen ___?","yours|your|you","Без іменника після — yours."],
+      ["The dog is eating ___ food.","its|it's|it","Its — чия їжа."],
+      ["___ and I are friends.","He|Him|His","Це той, хто «робить», — підмет."]
+    ], build:[["Вона дала це мені.","She gave it to me"],["Ця книга моя.","This book is mine"]]},
+
     {title:"Прийменники місця та часу", level:"A2", body:`
-      <p><b>Час:</b></p>
+      <p>Думай про <b>масштаб</b>: <b>at</b> — точка, <b>on</b> — поверхня чи лінія, <b>in</b> — усередині чогось більшого. Це працює і для місця, і для часу.</p>
+      <h4>Час</h4>
       <ul>
-        <li><b>at</b> — точний час: at 5 o'clock, at night</li>
-        <li><b>on</b> — дні: on Monday, on my birthday</li>
-        <li><b>in</b> — місяці, роки, пори року: in May, in 2024, in summer</li>
+        <li><b>at</b> — точний момент: <i>at 5 o'clock, at night</i></li>
+        <li><b>on</b> — день: <i>on Monday, on 8 March</i></li>
+        <li><b>in</b> — довгий відрізок: <i>in May, in 2024, in summer, in the morning</i></li>
       </ul>
-      <p><b>Місце:</b></p>
-      <ul>
-        <li><b>at</b> — конкретна точка: at home, at the station</li>
-        <li><b>on</b> — поверхня: on the table, on the wall</li>
-        <li><b>in</b> — простір/приміщення: in the room, in London</li>
-      </ul>
-      <span class="eq-ex"><b>The book is on the table in the living room.</b> <i>— Книга на столі у вітальні.</i></span>
-    `},
+      <h4>Місце</h4>
+      <span class="eq-ex"><b>I'm at the bus stop.</b> <i>— Я на зупинці.</i></span>
+      <span class="eq-ex"><b>The keys are on the table.</b> <i>— Ключі на столі.</i></span>
+      <span class="eq-ex"><b>She lives in London.</b> <i>— Вона живе в Лондоні.</i></span>
+      <details class="eq-why"><summary>Чому «on Monday», а «in May»?</summary><p>День уявляють як клітинку календаря, <b>на</b> яку ставиш подію. Місяць чи рік — як коробку, <b>в</b> якій багато днів.</p></details>
+      <div class="eq-trap">⚠️ Пастка: <b>in the morning</b>, але <b>at night</b>. А перед <i>next, last, this</i> прийменник не ставиться: <b>See you next Monday</b>.</div>
+    `, quiz:[
+      ["The film starts ___ 7 o'clock.","at|on|in","Точний час — at."],
+      ["My birthday is ___ June.","in|on|at","Місяць — in."],
+      ["We don't work ___ Sunday.","on|in|at","День — on."],
+      ["There is a picture ___ the wall.","on|in|at","Поверхня — on."]
+    ], build:[["Я прокидаюся о шостій.","I wake up at six"],["Побачимось у п'ятницю.","See you on Friday"]]},
+
     {title:"Прикметники: порівняння", level:"A2", body:`
-      <p>Короткі прикметники (1 склад): +<b>-er / -est</b>: small → smaller → the smallest.</p>
-      <p>Довгі прикметники (2+ склади): <b>more / the most</b>: beautiful → more beautiful → the most beautiful.</p>
-      <p>Винятки: good → better → the best; bad → worse → the worst; far → farther → the farthest.</p>
-      <span class="eq-ex"><b>This car is faster than that one.</b> <i>— Ця машина швидша за ту.</i></span>
-      <span class="eq-ex"><b>She is the most intelligent student.</b> <i>— Вона найрозумніша учениця.</i></span>
-    `},
-    {title:"Модальні дієслова can, must, should", level:"A2", body:`
+      <p>Порівнюємо двома способами, і вибір залежить від <b>довжини слова</b>.</p>
       <ul>
-        <li><b>can</b> — вміння, можливість, дозвіл: <i>I can swim.</i> (Я вмію плавати.)</li>
-        <li><b>must</b> — обов'язок, необхідність: <i>You must wear a seatbelt.</i> (Ви повинні пристебнутися.)</li>
-        <li><b>should</b> — порада: <i>You should study more.</i> (Тобі варто більше вчитися.)</li>
+        <li>Короткі: <b>-er / the -est</b> — <i>small → smaller → the smallest, big → bigger → the biggest</i></li>
+        <li>На -y: <i>happy → happier → the happiest</i></li>
+        <li>Довгі: <b>more / the most</b> — <i>more beautiful, the most beautiful</i></li>
       </ul>
-      <p>Після модальних дієслів дієслово завжди у базовій формі без <b>to</b>. Заперечення: can't, mustn't, shouldn't.</p>
-      <span class="eq-ex"><b>You mustn't smoke here.</b> <i>— Тут не можна курити.</i></span>
-    `},
-    {title:"Питальні слова", level:"A1", body:`
+      <span class="eq-ex"><b>My bag is heavier than yours.</b> <i>— Моя сумка важча за твою.</i></span>
+      <span class="eq-ex"><b>It's the most interesting book here.</b> <i>— Це найцікавіша книга тут.</i></span>
+      <details class="eq-why"><summary>Чому не «beautifuller»?</summary><p>Бо виходить довге незручне слово. Англійська економить зусилля: коротке слово легко подовжити, а довге простіше «підперти» словом more.</p></details>
+      <h4>Винятки й корисні конструкції</h4>
+      <p><i>good → better → the best, bad → worse → the worst, far → further → the furthest</i>.</p>
+      <span class="eq-ex"><b>He is as tall as his father.</b> <i>— Він такий же високий, як батько.</i></span>
+      <div class="eq-trap">⚠️ Пастка: не подвоюй: <i>more better</i> — помилка, досить <b>better</b>. І після порівняння — <b>than</b>, а не then.</div>
+    `, quiz:[
+      ["This road is ___ than that one.","longer|more long|longest","Коротке слово — -er."],
+      ["She is the ___ student in class.","best|goodest|most good","Good → better → the best."],
+      ["English is ___ than I thought.","more difficult|difficulter|the most difficult","Довге слово — more."],
+      ["He is taller ___ me.","than|then|as","Після вищого ступеня — than."]
+    ], build:[["Київ більший за Львів.","Kyiv is bigger than Lviv"]]},
+
+    {title:"Модальні дієслова can, must, should", level:"A2", body:`
+      <p>Модальні дієслова не про саму дію, а про <b>ставлення до неї</b>: можу, мушу, варто.</p>
       <ul>
-        <li><b>What</b> — що/який</li>
-        <li><b>Where</b> — де</li>
-        <li><b>When</b> — коли</li>
-        <li><b>Why</b> — чому</li>
-        <li><b>How</b> — як</li>
-        <li><b>Who</b> — хто</li>
-        <li><b>Which</b> — котрий</li>
-        <li><b>How much / How many</b> — скільки</li>
+        <li><b>can</b> — вмію, можна</li>
+        <li><b>must</b> — мушу, це обов'язково</li>
+        <li><b>should</b> — варто, порада</li>
+      </ul>
+      <span class="eq-ex"><b>I can drive.</b> <i>— Я вмію водити.</i></span>
+      <span class="eq-ex"><b>You must wear a seatbelt.</b> <i>— Ти мусиш пристебнутися.</i></span>
+      <span class="eq-ex"><b>You should see a doctor.</b> <i>— Тобі варто піти до лікаря.</i></span>
+      <h4>Чим вони особливі</h4>
+      <p>Жодних -s, жодних do, і після них дієслово без <b>to</b>.</p>
+      <details class="eq-why"><summary>Чому «she can», а не «she cans»?</summary><p>Історично ці форми вже виглядали як минулий час, а минулий час не мав -s. Значення стало теперішнім, а звичка лишилася.</p></details>
+      <div class="eq-trap">⚠️ Пастка: <b>mustn't</b> = «не можна, заборонено», а <b>don't have to</b> = «не обов'язково». Це майже протилежні речі!</div>
+      <span class="eq-ex"><b>You mustn't park here.</b> <i>— Тут заборонено паркуватися.</i></span>
+      <span class="eq-ex"><b>You don't have to come.</b> <i>— Можеш не приходити.</i></span>
+    `, quiz:[
+      ["She can ___ three languages.","speak|to speak|speaks","Після can — дієслово без to і без -s."],
+      ["It's free. You ___ pay.","don't have to|mustn't|can't","Платити не обов'язково."],
+      ["You look tired. You ___ rest.","should|must to|can to","Це порада, і без to."],
+      ["___ you help me?","Can|Do you can|Are","Питання: модальне просто йде наперед."]
+    ], build:[["Ти добре плаваєш?","Can you swim well"],["Тут не можна курити.","You must not smoke here"]]},
+
+    {title:"Питальні слова", level:"A1", body:`
+      <p>Порядок у питанні майже завжди однаковий: <b>питальне слово → помічник → хто → що робить</b>.</p>
+      <ul>
+        <li><b>What</b> — що, який · <b>Who</b> — хто · <b>Which</b> — котрий (із кількох)</li>
+        <li><b>Where</b> — де, куди · <b>When</b> — коли · <b>Why</b> — чому</li>
+        <li><b>How</b> — як · <b>How much / How many</b> — скільки · <b>How long</b> — як довго</li>
       </ul>
       <span class="eq-ex"><b>Where do you live?</b> <i>— Де ти живеш?</i></span>
-      <span class="eq-ex"><b>How much does it cost?</b> <i>— Скільки це коштує?</i></span>
-    `},
+      <span class="eq-ex"><b>Why are you laughing?</b> <i>— Чому ти смієшся?</i></span>
+      <span class="eq-ex"><b>Which colour do you want, red or blue?</b> <i>— Який колір хочеш, червоний чи синій?</i></span>
+      <details class="eq-why"><summary>Чому «Who called you?» без did?</summary><p>Коли питальне слово саме є тим, хто робить дію, помічник не потрібен: місце підмета вже зайняте. Порівняй: <i>Who called you?</i> (хто дзвонив тобі) і <i>Who did you call?</i> (кому дзвонив ти).</p></details>
+      <div class="eq-trap">⚠️ Пастка: <i>Where you live?</i> без помічника звучить неграмотно. Правильно: <b>Where do you live?</b></div>
+    `, quiz:[
+      ["___ do you get up? — At seven.","When|Where|Why","Відповідь про час."],
+      ["___ money do you need?","How much|How many|How long","Money — незлічуване."],
+      ["___ broke the window?","Who|Who did|Whom did","Who — сам виконавець, did не треба."],
+      ["___ is your name?","What|Which|How","Ім'я запитуємо через What."]
+    ], build:[["Чому ти вчиш англійську?","Why do you learn English"],["Скільки це коштує?","How much does it cost"]]},
+
     {title:"There is / There are", level:"A1", body:`
-      <p>Конструкція для позначення наявності чогось.</p>
+      <p>Українською кажемо «На столі книга». Англійською спершу сигналимо «є щось!», а вже потім — де: <b>There is a book on the table.</b></p>
       <ul>
-        <li><b>There is</b> + однина / незлічуваний іменник</li>
-        <li><b>There are</b> + множина</li>
+        <li><b>There is</b> — один предмет або незлічуване</li>
+        <li><b>There are</b> — кілька</li>
       </ul>
-      <span class="eq-ex"><b>There is a cat in the garden.</b> <i>— У саду є кіт.</i></span>
-      <span class="eq-ex"><b>There are five books on the shelf.</b> <i>— На полиці п'ять книг.</i></span>
-      <p>Заперечення: There isn't / There aren't. Питання: Is there...? / Are there...?</p>
-    `},
+      <span class="eq-ex"><b>There is some milk in the fridge.</b> <i>— У холодильнику є трохи молока.</i></span>
+      <span class="eq-ex"><b>There are two parks near my house.</b> <i>— Біля мого дому два парки.</i></span>
+      <span class="eq-ex"><b>Is there a bank here?</b> <i>— Тут є банк?</i></span>
+      <details class="eq-why"><summary>Чому не просто «A book is on the table»?</summary><p>Так теж можна, але звучить дивно: англійська не любить починати з нового, невідомого предмета. There is «відкриває двері» новій інформації.</p></details>
+      <h4>Далі — вже it або they</h4>
+      <span class="eq-ex"><b>There is a café on the corner. It is very cosy.</b> <i>— На розі є кав'ярня. Вона дуже затишна.</i></span>
+      <div class="eq-trap">⚠️ Пастка: не плутай з <b>it is</b>. There is = «є, існує», it is = «це є».</div>
+    `, quiz:[
+      ["There ___ three chairs in the kitchen.","are|is|be","Кілька — are."],
+      ["___ there any water?","Is|Are|Do","Water — незлічуване, отже is."],
+      ["There isn't ___ lift in this building.","a|some|many","Один предмет у запереченні — a."],
+      ["___ is a problem with my phone.","There|It|Here it","Повідомляємо, що проблема існує."]
+    ], build:[["У моєму місті є великий парк.","There is a big park in my city"]]},
+
     {title:"Майбутній час: going to та will", level:"A2", body:`
-      <p><b>be going to</b> — заплановані дії або очевидні прогнози:</p>
-      <span class="eq-ex"><b>I am going to visit my parents.</b> <i>— Я збираюся відвідати батьків.</i></span>
-      <p><b>will</b> — рішення, прийняті в момент розмови, обіцянки, прогнози без доказів:</p>
-      <span class="eq-ex"><b>I think it will rain tomorrow.</b> <i>— Думаю, завтра піде дощ.</i></span>
-      <p>Заперечення: won't (will not), not going to.</p>
-    `},
+      <p>Різниця в тому, <b>коли ти вирішив</b>.</p>
+      <h4>be going to — вже в планах</h4>
+      <span class="eq-ex"><b>I'm going to buy a bike.</b> <i>— Я збираюся купити велосипед.</i></span>
+      <p>Також коли бачиш ознаки: <i>Look at those clouds! It's going to rain.</i></p>
+      <h4>will — вирішив щойно</h4>
+      <span class="eq-ex"><b>The phone is ringing. I'll answer it.</b> <i>— Телефон дзвонить. Я візьму.</i></span>
+      <p>Ще will — для обіцянок (<i>I'll help you</i>) і припущень (<i>I think she'll win</i>).</p>
+      <details class="eq-why"><summary>Чому саме ці слова?</summary><p><b>Going to</b> буквально «йду до» — ти вже в дорозі до цієї дії. <b>Will</b> колись означало «хотіти» (звідси willpower — сила волі): захотів і вирішив тут і зараз.</p></details>
+      <p>Заперечення: <b>won't</b> (= will not), <b>am not going to</b>.</p>
+      <div class="eq-trap">⚠️ Пастка: після when та if майбутнє не ставимо: <b>I'll call when I arrive</b>, а не <i>when I will arrive</i>.</div>
+    `, quiz:[
+      ["I've decided. I ___ study medicine.","am going to|will to|going to","Рішення вже прийняте, і потрібне am."],
+      ["This bag is heavy. — I ___ help you.","will|am going to|would to","Рішення в момент розмови."],
+      ["Watch out! You ___ fall!","are going to|will to|go to","Бачимо ознаки, що зараз станеться."],
+      ["I ___ tell anyone, I promise.","won't|don't|am not","Обіцянка — will / won't."]
+    ], build:[["Я тобі подзвоню завтра.","I will call you tomorrow"],["Вона збирається купити машину.","She is going to buy a car"]]},
+
     {title:"Кількісні слова: some / any / much / many / a lot of", level:"B1", body:`
+      <p>Спершу спитай себе: це можна <b>порахувати поштучно</b>? Книги — так (books), воду — ні (water).</p>
       <ul>
-        <li><b>some</b> — у стверджувальних реченнях: I have some money.</li>
-        <li><b>any</b> — у заперечних і питальних: I don't have any money. Do you have any questions?</li>
-        <li><b>much</b> — з незлічуваними: How much water?</li>
-        <li><b>many</b> — зі злічуваними: How many books?</li>
-        <li><b>a lot of</b> — з обома типами в стверджувальних реченнях: I have a lot of friends.</li>
+        <li><b>many</b> — багато штук: <i>many books</i></li>
+        <li><b>much</b> — багато «маси»: <i>much water</i></li>
+        <li><b>a lot of</b> — підходить до всього, найрозмовніший варіант</li>
+        <li><b>a few</b> — кілька (штуки), <b>a little</b> — трохи (маса)</li>
       </ul>
-    `},
+      <h4>some чи any</h4>
+      <p><b>some</b> — коли щось є: <i>I have some money.</i> <b>any</b> — у запереченнях і питаннях: <i>Do you have any questions?</i></p>
+      <span class="eq-ex"><b>There isn't any sugar left.</b> <i>— Цукру не залишилося.</i></span>
+      <span class="eq-ex"><b>Would you like some coffee?</b> <i>— Хочеш кави?</i></span>
+      <details class="eq-why"><summary>Чому в цьому питанні some, а не any?</summary><p>Бо це пропозиція: ти очікуєш «так» і маєш на увазі, що кава є. Any звучало б невпевнено, ніби невідомо, чи щось узагалі лишилося.</p></details>
+      <div class="eq-trap">⚠️ Пастка: у звичайному ствердженні <i>I have much friends</i> — двічі не так. Кажи <b>I have a lot of friends</b>.</div>
+    `, quiz:[
+      ["How ___ people were there?","many|much|any","People можна порахувати."],
+      ["I don't have ___ time.","much|many|a few","Time — незлічуване."],
+      ["Can I have ___ water, please?","some|many|a few","Прохання — some."],
+      ["We need ___ eggs — three or four.","a few|a little|much","Яйця рахуємо: a few."]
+    ], build:[["У тебе є якісь питання?","Do you have any questions"]]},
+
     {title:"Present Perfect", level:"B1", body:`
-      <p>Використовується для дій у минулому, результат яких важливий зараз, або для досвіду без вказівки точного часу.</p>
-      <p>Форма: <b>have/has + дієслово-3 (Past Participle)</b>.</p>
-      <span class="eq-ex"><b>I have visited London twice.</b> <i>— Я двічі відвідував Лондон.</i></span>
-      <span class="eq-ex"><b>She has just finished her homework.</b> <i>— Вона щойно закінчила домашнє завдання.</i></span>
-      <span class="eq-ex"><b>Have you ever tried sushi?</b> <i>— Ти коли-небудь пробував суші?</i></span>
-      <p>Слова-маркери: ever, never, just, already, yet, since, for.</p>
-    `},
+      <p>Це <b>місток між минулим і теперішнім</b>: щось сталося раніше, але важливе саме зараз.</p>
+      <p>Формула: <b>have / has + третя форма дієслова</b>.</p>
+      <h4>Три типові ситуації</h4>
+      <p><b>Результат:</b></p>
+      <span class="eq-ex"><b>I've broken my phone.</b> <i>— Я розбив телефон (і він зараз не працює).</i></span>
+      <p><b>Досвід за все життя:</b></p>
+      <span class="eq-ex"><b>Have you ever tried sushi?</b> <i>— Ти коли-небудь куштував суші?</i></span>
+      <p><b>Почалося тоді й триває досі:</b></p>
+      <span class="eq-ex"><b>We have lived here for five years.</b> <i>— Ми живемо тут п'ять років.</i></span>
+      <details class="eq-why"><summary>Чому тут «have», якщо нічого не маємо?</summary><p>Колись фраза означала буквально «я маю листа написаним»: лист у тебе є, і він готовий. Звідси й відчуття «маю результат».</p></details>
+      <h4>since чи for</h4>
+      <p><b>since</b> — з якої точки (<i>since 2020</i>), <b>for</b> — скільки часу (<i>for two weeks</i>).</p>
+      <div class="eq-trap">⚠️ Пастка: українською «живу тут 5 років» — теперішній час, а англійською не <i>I live here for 5 years</i>, а <b>I have lived here for 5 years</b>.</div>
+    `, quiz:[
+      ["She ___ just arrived.","has|have|is","З she — has."],
+      ["I have known him ___ 2015.","since|for|from","Точка початку — since."],
+      ["Have you ever ___ a horse?","ridden|rode|ride","Потрібна третя форма: ridden."],
+      ["I haven't finished ___.","yet|already|ever","У запереченні «ще не» — yet."]
+    ], build:[["Я ніколи не бачив моря.","I have never seen the sea"],["Вона вже зробила це.","She has already done it"]]},
+
     {title:"Present Perfect чи Past Simple?", level:"B1", body:`
-      <p><b>Present Perfect</b> — коли час дії не вказаний, а важливий результат чи зв'язок із теперішнім.</p>
-      <p><b>Past Simple</b> — коли вказано конкретний час у минулому (yesterday, last year, in 2020).</p>
+      <p>Одне питання вирішує все: <b>чи названий час у минулому?</b></p>
+      <ul>
+        <li>Названий (yesterday, in 2020, two days ago) → <b>Past Simple</b></li>
+        <li>Не названий або ще триває (today, this week, ever) → <b>Present Perfect</b></li>
+      </ul>
       <span class="eq-ex"><b>I have lost my keys.</b> <i>— Я загубив ключі (і досі їх не маю).</i></span>
-      <span class="eq-ex"><b>I lost my keys yesterday.</b> <i>— Я загубив ключі вчора (конкретний момент).</i></span>
-      <p>Порівняйте: <i>have been</i> (був і повернувся) проти <i>have gone</i> (пішов і ще там).</p>
-    `},
+      <span class="eq-ex"><b>I lost my keys yesterday.</b> <i>— Я загубив ключі вчора.</i></span>
+      <details class="eq-why"><summary>Чому не можна «I have seen him yesterday»?</summary><p>Present Perfect дивиться з «зараз», а yesterday — це зачинені двері в минулому. Два погляди не поєднуються в одному реченні.</p></details>
+      <h4>Як це звучить у розмові</h4>
+      <p>Новину часто відкривають Perfect, а подробиці розповідають у Past Simple:</p>
+      <span class="eq-ex"><b>I've bought a car! I got it on Monday.</b> <i>— Я купив машину! Забрав у понеділок.</i></span>
+      <div class="eq-trap">⚠️ Пастка: <b>He has gone to Paris</b> — поїхав і ще там. <b>He has been to Paris</b> — бував і повернувся.</div>
+    `, quiz:[
+      ["I ___ that film last night.","saw|have seen|seen","Названо час: last night."],
+      ["___ you ever been to Italy?","Have|Did|Are","Досвід за життя — Perfect."],
+      ["When ___ you arrive?","did|have|were","When питає про конкретний момент."],
+      ["Mum isn't here. She has ___ to the shop.","gone|been|went","Пішла і ще не повернулась."]
+    ], build:[["Ми зустрілися два роки тому.","We met two years ago"]]},
+
     {title:"Past Continuous — минулий тривалий час", level:"B1", body:`
-      <p>Використовується для дії, яка тривала в певний момент у минулому, часто перерваної іншою дією.</p>
-      <p>Форма: <b>was/were + дієслово + -ing</b>.</p>
-      <span class="eq-ex"><b>I was watching TV when the phone rang.</b> <i>— Я дивився телевізор, коли задзвонив телефон.</i></span>
-      <span class="eq-ex"><b>They were playing football at 5 o'clock.</b> <i>— О 5 годині вони грали у футбол.</i></span>
-      <p>Часто вживається з <b>while</b> (поки) та <b>when</b> (коли).</p>
-    `},
+      <p>Це <b>декорації</b> минулої історії: що вже тривало, коли щось сталося.</p>
+      <p>Формула: <b>was / were + дієслово-ing</b>.</p>
+      <span class="eq-ex"><b>I was having a shower when the phone rang.</b> <i>— Я був у душі, коли задзвонив телефон.</i></span>
+      <span class="eq-ex"><b>At eight o'clock we were driving home.</b> <i>— О восьмій ми їхали додому.</i></span>
+      <p>Довга дія — Continuous, коротка, що її перебиває, — Past Simple.</p>
+      <details class="eq-why"><summary>Чому важливо, який час обрати?</summary><p>Значення міняється. <i>When he came, we were eating</i> — прийшов посеред вечері. <i>When he came, we ate</i> — прийшов, і тоді сіли їсти.</p></details>
+      <h4>while і when</h4>
+      <p><b>while</b> зазвичай веде довгу дію, <b>when</b> — коротку. Дві паралельні дії теж можливі:</p>
+      <span class="eq-ex"><b>While I was cooking, he was reading.</b> <i>— Поки я готував, він читав.</i></span>
+      <div class="eq-trap">⚠️ Пастка: ланцюжок завершених дій — це Past Simple: <i>I got up, washed and left.</i></div>
+    `, quiz:[
+      ["They ___ when I came in.","were arguing|argued were|was arguing","They — were + -ing."],
+      ["I was walking when I ___ a coin.","found|was finding|find","Коротка дія — Past Simple."],
+      ["___ she was sleeping, someone called.","While|During|For","While веде довгу дію."],
+      ["What ___ you doing at noon?","were|was|did","З you — were."]
+    ], build:[["Я читав, коли ти подзвонив.","I was reading when you called"]]},
+
     {title:"Перший умовний спосіб (First Conditional)", level:"B1", body:`
-      <p>Використовується для реальних, можливих ситуацій у майбутньому.</p>
-      <p>Форма: <b>If + Present Simple, ... will + дієслово</b>.</p>
+      <p>Для <b>реальних</b> «якщо»: так цілком може статися.</p>
+      <p>Формула: <b>If + Present Simple, … will + дієслово</b>.</p>
       <span class="eq-ex"><b>If it rains, I will stay at home.</b> <i>— Якщо піде дощ, я залишуся вдома.</i></span>
-      <span class="eq-ex"><b>If you study hard, you will pass the exam.</b> <i>— Якщо ти вчитимешся старанно, ти складеш іспит.</i></span>
-      <p>Замість <b>will</b> можна вживати <b>can</b>, <b>must</b>, <b>may</b> залежно від змісту.</p>
-    `},
+      <span class="eq-ex"><b>You will miss the bus if you don't hurry.</b> <i>— Пропустиш автобус, якщо не поквапишся.</i></span>
+      <details class="eq-why"><summary>Чому після if теперішній час, а не will?</summary><p>If уже сам каже: «уяви, що це так». Усередині цієї уявної ситуації подія «є», тому й теперішній час. Will потрібне лише для наслідку.</p></details>
+      <h4>Варіації</h4>
+      <p>Замість will: <b>can, may, must</b> або наказ.</p>
+      <span class="eq-ex"><b>If you are tired, go to bed.</b> <i>— Якщо втомився, лягай спати.</i></span>
+      <p><b>unless</b> = «якщо не»: <i>I won't go unless you come.</i></p>
+      <div class="eq-trap">⚠️ Пастка: кома потрібна, коли if-частина стоїть першою.</div>
+    `, quiz:[
+      ["If he ___ late, we'll start without him.","is|will be|would be","Після if — теперішній."],
+      ["If I have time, I ___ you.","will help|help will|helping","Наслідок — will."],
+      ["You won't pass ___ you study.","unless|if|when not","Unless = якщо не."],
+      ["If she ___ now, she'll catch the train.","leaves|leave|will leave","З she — -s."]
+    ], build:[["Якщо ти запитаєш, він допоможе.","If you ask he will help"]]},
+
     {title:"Пасивний стан (Passive Voice)", level:"B1", body:`
-      <p>Використовується, коли важливіша дія, а не той, хто її виконує.</p>
-      <p>Форма: <b>am/is/are + дієслово-3 (Past Participle)</b>.</p>
-      <span class="eq-ex"><b>English is spoken all over the world.</b> <i>— Англійською розмовляють у всьому світі.</i></span>
-      <span class="eq-ex"><b>This house was built in 1990.</b> <i>— Цей будинок був побудований у 1990 році.</i></span>
-      <p>Виконавця дії можна додати через <b>by</b>: <i>The letter was written by Anna.</i></p>
-    `},
+      <p>Коли важливіше <b>що сталося</b>, а не хто це зробив (або це невідомо).</p>
+      <p>Формула: <b>be (у потрібному часі) + третя форма</b>.</p>
+      <span class="eq-ex"><b>My bike was stolen.</b> <i>— Мій велосипед вкрали.</i></span>
+      <span class="eq-ex"><b>Coffee is grown in Brazil.</b> <i>— Каву вирощують у Бразилії.</i></span>
+      <span class="eq-ex"><b>The road is being repaired.</b> <i>— Дорогу зараз ремонтують.</i></span>
+      <details class="eq-why"><summary>Навіщо це, якщо можна активом?</summary><p><i>Somebody stole my bike</i> робить головним «когось», про кого ти нічого не знаєш. Пасив ставить на перше місце те, що тебе турбує — велосипед. Тому його так люблять новини й інструкції.</p></details>
+      <h4>Хто зробив — через by</h4>
+      <span class="eq-ex"><b>The song was written by my friend.</b> <i>— Цю пісню написав мій друг.</i></span>
+      <div class="eq-trap">⚠️ Пастка: не губи be: <i>English spoken here</i> годиться для вивіски, а в реченні — <b>English is spoken here</b>.</div>
+    `, quiz:[
+      ["This house ___ in 1990.","was built|built|is build","Минуле: was + третя форма."],
+      ["English is ___ all over the world.","spoken|speaking|spoke","Потрібна третя форма."],
+      ["The letters ___ every morning.","are delivered|is delivered|delivers","Letters — множина: are."],
+      ["The book was written ___ a doctor.","by|from|with","Виконавець — by."]
+    ], build:[["Мій телефон вкрали вчора.","My phone was stolen yesterday"]]},
+
     {title:"Означальні речення: who / which / that", level:"B1", body:`
-      <p>Використовуються, щоб описати іменник докладніше.</p>
+      <p>Це спосіб <b>уточнити, про кого чи про що</b> мова, не починаючи нового речення.</p>
       <ul>
-        <li><b>who</b> — для людей: <i>the man who lives next door</i></li>
-        <li><b>which</b> — для предметів/тварин: <i>the book which I read</i></li>
-        <li><b>that</b> — для людей і предметів (розмовний варіант): <i>the film that I watched</i></li>
+        <li><b>who</b> — люди</li>
+        <li><b>which</b> — речі й тварини</li>
+        <li><b>that</b> — і те, й те, розмовно</li>
+        <li><b>where</b> — місця, <b>whose</b> — чий</li>
       </ul>
-      <span class="eq-ex"><b>She is the teacher who helped me.</b> <i>— Вона вчителька, яка мені допомогла.</i></span>
-    `},
+      <span class="eq-ex"><b>I know a man who speaks five languages.</b> <i>— Я знаю чоловіка, який говорить п'ятьма мовами.</i></span>
+      <span class="eq-ex"><b>This is the café where we met.</b> <i>— Це кав'ярня, де ми познайомилися.</i></span>
+      <details class="eq-why"><summary>Коли слово можна взагалі викинути?</summary><p>Якщо після нього вже є свій підмет: <i>the film (that) I watched</i>. А у <i>the man who called</i> викинути не можна: who тут і є тим, хто дзвонив.</p></details>
+      <h4>Коми міняють зміст</h4>
+      <p><i>My brother, who lives in Lviv, is a chef</i> — брат один, а місто — додаткова деталь. Без ком: «той із братів, що у Львові». З комами <b>that</b> не вживають.</p>
+      <div class="eq-trap">⚠️ Пастка: не дублюй займенник: <i>the man who he called</i> → <b>the man who called</b>.</div>
+    `, quiz:[
+      ["The woman ___ lives next door is a nurse.","who|which|where","Людина — who."],
+      ["I lost the watch ___ you gave me.","which|who|whose","Річ — which."],
+      ["That's the boy ___ father is a pilot.","whose|who|which","Чий — whose."],
+      ["This is the town ___ I grew up.","where|which|who","Місце, у якому щось відбувалось."]
+    ], build:[["Це дівчина, яка мені допомогла.","This is the girl who helped me"]]},
+
     {title:"Непряма мова (Reported Speech)", level:"B1", body:`
-      <p>Використовується, щоб переказати чужі слова. Час дієслова зазвичай зсувається на один крок назад.</p>
-      <span class="eq-ex"><b>"I am tired," she said.</b> → <b>She said she was tired.</b> <i>— Вона сказала, що втомилася.</i></span>
-      <span class="eq-ex"><b>"I will call you," he said.</b> → <b>He said he would call me.</b> <i>— Він сказав, що подзвонить мені.</i></span>
-      <p>Present Simple → Past Simple, Present Continuous → Past Continuous, will → would.</p>
-    `},
+      <p>Коли переказуєш чужі слова пізніше, час зазвичай <b>відсувається на крок у минуле</b>.</p>
+      <ul>
+        <li>am / is → was</li>
+        <li>do → did</li>
+        <li>did / have done → had done</li>
+        <li>will → would, can → could</li>
+      </ul>
+      <span class="eq-ex"><b>“I am tired.” → She said she was tired.</b> <i>— Вона сказала, що втомилася.</i></span>
+      <span class="eq-ex"><b>“I will call you.” → He said he would call me.</b> <i>— Він сказав, що подзвонить мені.</i></span>
+      <details class="eq-why"><summary>Чому час зсувається?</summary><p>Бо момент розмови вже минув, і ти дивишся на ті слова звідси. Якщо ж це досі правда, зсув необов'язковий: <i>She said Kyiv is beautiful.</i></p></details>
+      <h4>say чи tell, і питання</h4>
+      <p><b>tell</b> потребує «кому»: <i>He told me</i>. <b>say</b> — ні: <i>He said</i>. У непрямому питанні порядок слів як у ствердженні:</p>
+      <span class="eq-ex"><b>She asked where I lived.</b> <i>— Вона спитала, де я живу.</i></span>
+      <div class="eq-trap">⚠️ Пастка: слова часу теж міняються: <i>today → that day, tomorrow → the next day</i>.</div>
+    `, quiz:[
+      ["“I like tea.” → He said he ___ tea.","liked|likes to|like","Present Simple → Past Simple."],
+      ["She ___ me that she was busy.","told|said|say","Є «кому» — told."],
+      ["“We can help.” → They said they ___ help.","could|can to|would can","can → could."],
+      ["He asked me where ___.","I worked|did I work|do I work","Порядок слів як у ствердженні."]
+    ], build:[["Він сказав, що подзвонить.","He said he would call"]]},
+
     {title:"Used to", level:"B1", body:`
-      <p>Використовується для звичок або станів у минулому, які вже не актуальні.</p>
-      <p>Форма: <b>used to + дієслово</b> (базова форма).</p>
-      <span class="eq-ex"><b>I used to live in Lviv.</b> <i>— Я раніше жив у Львові (а зараз ні).</i></span>
-      <span class="eq-ex"><b>She didn't use to like coffee.</b> <i>— Вона раніше не любила каву.</i></span>
-      <p>Не плутати з <b>to be used to</b> (звикнути до чогось).</p>
-    `},
+      <p>Для того, що <b>було колись, а тепер ні</b>. Наше «раніше я…».</p>
+      <span class="eq-ex"><b>I used to smoke.</b> <i>— Я раніше курив (тепер ні).</i></span>
+      <span class="eq-ex"><b>There used to be a cinema here.</b> <i>— Тут колись був кінотеатр.</i></span>
+      <p>Заперечення й питання — через did, і тоді <b>use</b> без d:</p>
+      <span class="eq-ex"><b>Did you use to play the piano?</b> <i>— Ти раніше грав на піаніно?</i></span>
+      <details class="eq-why"><summary>Чим це краще за Past Simple?</summary><p><i>I played tennis</i> — просто факт із минулого. <i>I used to play tennis</i> одразу каже дві речі: робив це регулярно і вже не роблю.</p></details>
+      <h4>Два схожі вирази</h4>
+      <p><b>be used to + -ing</b> — звик: <i>I'm used to getting up early.</i> <b>get used to</b> — звикаю: <i>You'll get used to it.</i></p>
+      <div class="eq-trap">⚠️ Пастка: про теперішні звички used to не працює. Тут потрібне <b>usually</b>: <i>I usually walk.</i></div>
+    `, quiz:[
+      ["She ___ live in Odesa, but now she lives in Kyiv.","used to|use to|is used to","Колишній стан — used to."],
+      ["Did he ___ wear glasses?","use to|used to|using to","Після did — без d."],
+      ["I'm used to ___ early.","getting up|get up|got up","Be used to + -ing."],
+      ["I ___ go to the gym on Fridays. I still do.","usually|used to|use to","Звичка досі є."]
+    ], build:[["Я раніше ненавидів каву.","I used to hate coffee"]]},
+
     {title:"Герундій чи інфінітив (-ing чи to)", level:"B1", body:`
-      <p>Деякі дієслова вимагають після себе <b>-ing</b> форму, інші — <b>to + дієслово</b>.</p>
+      <p>Коли два дієслова стоять поруч, друге виглядає або як <b>-ing</b>, або як <b>to + дієслово</b>. Вирішує перше.</p>
       <ul>
-        <li>+ -ing: enjoy, like, finish, avoid, stop, suggest — <i>I enjoy reading.</i></li>
-        <li>+ to: want, decide, hope, plan, promise, agree — <i>I want to travel.</i></li>
+        <li><b>+ -ing:</b> enjoy, finish, avoid, mind, suggest, keep</li>
+        <li><b>+ to:</b> want, decide, hope, plan, promise, agree, need</li>
       </ul>
-      <span class="eq-ex"><b>She stopped smoking last year.</b> <i>— Вона кинула палити торік.</i></span>
-    `},
+      <span class="eq-ex"><b>I enjoy cooking.</b> <i>— Мені подобається готувати.</i></span>
+      <span class="eq-ex"><b>We decided to stay.</b> <i>— Ми вирішили залишитися.</i></span>
+      <details class="eq-why"><summary>Чи є тут логіка?</summary><p>Часто так. <b>to</b> дивиться вперед: хочу, планую, обіцяю щось зробити. <b>-ing</b> — про те, що вже відбувається чи є досвідом: насолоджуюся, закінчив, уникаю. Це підказка, а не залізне правило.</p></details>
+      <h4>Коли зміст міняється</h4>
+      <span class="eq-ex"><b>I stopped smoking.</b> <i>— Я кинув курити.</i></span>
+      <span class="eq-ex"><b>I stopped to smoke.</b> <i>— Я зупинився, щоб покурити.</i></span>
+      <p>Так само <i>remember to lock</i> (не забути замкнути) і <i>remember locking</i> (пам'ятати, як замикав).</p>
+      <div class="eq-trap">⚠️ Пастка: після прийменника — завжди -ing: <b>good at drawing</b>, <b>thanks for coming</b>.</div>
+    `, quiz:[
+      ["I want ___ a doctor.","to be|being|be","Want + to."],
+      ["Have you finished ___?","reading|to read|read","Finish + -ing."],
+      ["She is good at ___.","singing|sing|to sing","Після прийменника — -ing."],
+      ["Don't forget ___ the door.","to lock|locking|lock","Ще треба зробити — to."]
+    ], build:[["Він пообіцяв допомогти мені.","He promised to help me"]]},
+
     {title:"Поширені фразові дієслова", level:"B1", body:`
+      <p>Фразове дієслово — це <b>дієслово + маленьке слово</b>, і разом вони означають щось нове. <i>Look</i> — дивитися, а <i>look after</i> — доглядати.</p>
       <ul>
-        <li><b>to give up</b> — здаватися, кидати щось</li>
-        <li><b>to look after</b> — доглядати</li>
-        <li><b>to find out</b> — дізнатися</li>
-        <li><b>to look forward to</b> — з нетерпінням чекати</li>
-        <li><b>to get on with</b> — ладнати з кимось</li>
-        <li><b>to run out of</b> — закінчуватися (про запаси)</li>
-        <li><b>to turn down</b> — відхиляти (пропозицію)</li>
+        <li><b>give up</b> — здаватися, кидати</li>
+        <li><b>look after</b> — доглядати</li>
+        <li><b>find out</b> — дізнатися</li>
+        <li><b>look forward to</b> — чекати з нетерпінням</li>
+        <li><b>get on with</b> — ладнати</li>
+        <li><b>run out of</b> — щось закінчилося</li>
+        <li><b>turn down</b> — відхилити; зробити тихіше</li>
       </ul>
-      <span class="eq-ex"><b>I'm looking forward to the holidays.</b> <i>— Я з нетерпінням чекаю на канікули.</i></span>
-    `}
+      <span class="eq-ex"><b>Don't give up!</b> <i>— Не здавайся!</i></span>
+      <span class="eq-ex"><b>We've run out of bread.</b> <i>— У нас закінчився хліб.</i></span>
+      <span class="eq-ex"><b>I'm looking forward to seeing you.</b> <i>— Чекаю на нашу зустріч.</i></span>
+      <details class="eq-why"><summary>Як вгадувати значення?</summary><p>Маленькі слова часто мають свій «характер»: <b>up</b> — до кінця (eat up), <b>out</b> — назовні, на світло (find out), <b>down</b> — зменшення (turn down). Вчи фразу цілою, одразу з прикладом.</p></details>
+      <h4>Куди ставити займенник</h4>
+      <p>У деяких фраз частини можна розсунути: <i>turn down the music / turn the music down</i>. Але займенник — тільки всередину: <b>turn it down</b>.</p>
+      <div class="eq-trap">⚠️ Пастка: <i>look after it</i> не розривається.</div>
+    `, quiz:[
+      ["Can you ___ my cat this weekend?","look after|look for|look at","Доглядати — look after."],
+      ["The music is loud. Please ___.","turn it down|turn down it|turn it up","Займенник стає всередину, а down — тихіше."],
+      ["We need to ___ what happened.","find out|give up|run out","Дізнатися — find out."],
+      ["I look forward to ___ from you.","hearing|hear|heard","Тут to — прийменник, тому -ing."]
+    ], build:[["Я добре ладнаю з сестрою.","I get on well with my sister"]]}
   ];
   THEORY.sort(byLevel);
 
@@ -2485,6 +2775,115 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
   function handleNext(){
     state.index++;
     nextQuestion();
+  }
+
+  // ---------- theory practice ----------
+  // These widgets update their own DOM instead of calling render(), so opened
+  // "why" blocks and earlier answers stay as they are.
+  function el(tag, className, text){
+    const node = document.createElement(tag);
+    if(className) node.className = className;
+    if(text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function enhanceExamples(article){
+    const examples = article.querySelectorAll(".eq-ex");
+    if(!examples.length) return;
+    const toggle = el("button", "eq-btn-secondary eq-ex-toggle", "🙈 Сховати переклади (перевір себе)");
+    toggle.onclick = ()=>{
+      const hidden = article.classList.toggle("hide-ua");
+      examples.forEach(ex=> ex.classList.remove("shown"));
+      toggle.textContent = hidden ? "👀 Показати переклади" : "🙈 Сховати переклади (перевір себе)";
+    };
+    article.insertBefore(toggle, article.firstChild);
+    examples.forEach(ex=>{
+      const phrase = Array.from(ex.querySelectorAll("b")).map(b=> b.textContent).join(" ");
+      const speak = el("button", "eq-study-speak", "🔊");
+      speak.title = "Прослухати";
+      speak.onclick = (e)=>{ e.stopPropagation(); speakEnglish(phrase); };
+      ex.appendChild(speak);
+      ex.onclick = ()=> ex.classList.toggle("shown");
+    });
+  }
+
+  // quiz item: [question, "right|wrong|wrong", explanation]
+  function renderTheoryQuiz(box, quiz){
+    box.textContent = "";
+    box.appendChild(el("h3", "", "🎯 Перевір себе"));
+    const total = el("p", "eq-feedback");
+    let answered = 0, score = 0;
+    quiz.forEach(([question, choices, why])=>{
+      const options = choices.split("|");
+      const task = el("div", "eq-task");
+      task.appendChild(el("p", "eq-task-q", question));
+      const grid = el("div", "eq-options");
+      const feedback = el("p", "eq-feedback");
+      shuffle(options).forEach(option=>{
+        const btn = el("button", "eq-opt", option);
+        btn.onclick = ()=>{
+          const right = option === options[0];
+          Array.from(grid.children).forEach(other=>{
+            other.disabled = true;
+            if(other.textContent === options[0]) other.classList.add("correct");
+          });
+          if(!right) btn.classList.add("wrong");
+          feedback.className = "eq-feedback " + (right ? "ok" : "no");
+          feedback.textContent = (right ? "✓ Так! " : "✗ Не зовсім. ") + why;
+          answered++;
+          if(right) score++;
+          if(answered === quiz.length){
+            recordActivity();
+            total.textContent = "Результат: " + score + " з " + quiz.length;
+            const again = el("button", "eq-btn-secondary", "Пройти ще раз");
+            again.onclick = ()=> renderTheoryQuiz(box, quiz);
+            box.appendChild(again);
+          }
+        };
+        grid.appendChild(btn);
+      });
+      task.appendChild(grid);
+      task.appendChild(feedback);
+      box.appendChild(task);
+    });
+    box.appendChild(total);
+  }
+
+  // build item: [Ukrainian sentence, English answer]
+  function renderSentenceBuilder(box, sentences){
+    box.appendChild(el("h3", "", "🧩 Склади речення"));
+    sentences.forEach(([ua, en])=>{
+      const words = en.split(" ");
+      let mixed = shuffle(words);
+      for(let i=0; i<10 && mixed.join(" ") === en; i++) mixed = shuffle(words);
+      const task = el("div", "eq-task");
+      task.appendChild(el("p", "eq-task-q", ua));
+      const line = el("div", "eq-chips eq-answer-line");
+      const bank = el("div", "eq-chips");
+      const feedback = el("p", "eq-feedback");
+      const check = ()=>{
+        feedback.className = "eq-feedback";
+        feedback.textContent = "";
+        if(bank.children.length) return;
+        const built = Array.from(line.children).map(c=> c.textContent).join(" ");
+        const right = built === en;
+        feedback.className = "eq-feedback " + (right ? "ok" : "no");
+        feedback.textContent = right ? "✓ Чудово!" : "✗ Ще не так. Натисни на слово, щоб повернути його назад.";
+        if(right){
+          line.querySelectorAll("button").forEach(c=> c.disabled = true);
+          speakEnglish(en);
+        }
+      };
+      mixed.forEach(word=>{
+        const chip = el("button", "eq-chip", word);
+        chip.onclick = ()=>{ (chip.parentNode === bank ? line : bank).appendChild(chip); check(); };
+        bank.appendChild(chip);
+      });
+      task.appendChild(line);
+      task.appendChild(bank);
+      task.appendChild(feedback);
+      box.appendChild(task);
+    });
   }
 
   // ---------- render ----------
@@ -2859,7 +3258,7 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
       row.appendChild(text);
       row.appendChild(makeLevelBadge(topic.level || "A2"));
       item.appendChild(row);
-      item.onclick = ()=>{ state.theoryIndex = i; state.view = "theoryArticle"; render(); };
+      item.onclick = ()=>{ state.theoryIndex = i; state.view = "theoryArticle"; render(); window.scrollTo(0, 0); };
       wrap.appendChild(item);
     });
   }
@@ -2879,17 +3278,25 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
 
     const article = document.createElement("div"); article.className = "eq-theory-article";
     article.innerHTML = topic.body;
+    enhanceExamples(article);
     wrap.appendChild(article);
+
+    const practice = el("div", "eq-practice");
+    const quizBox = el("div");
+    renderTheoryQuiz(quizBox, topic.quiz);
+    practice.appendChild(quizBox);
+    renderSentenceBuilder(practice, topic.build);
+    wrap.appendChild(practice);
 
     const nav = document.createElement("div"); nav.className = "eq-btnrow";
     if(state.theoryIndex > 0){
       const prev = document.createElement("button"); prev.className = "eq-btn-secondary"; prev.textContent = "← Попередня";
-      prev.onclick = ()=>{ state.theoryIndex--; render(); };
+      prev.onclick = ()=>{ state.theoryIndex--; render(); window.scrollTo(0, 0); };
       nav.appendChild(prev);
     }
     if(state.theoryIndex < THEORY.length - 1){
       const next = document.createElement("button"); next.className = "eq-btn-primary"; next.textContent = "Наступна →";
-      next.onclick = ()=>{ state.theoryIndex++; render(); };
+      next.onclick = ()=>{ state.theoryIndex++; render(); window.scrollTo(0, 0); };
       nav.appendChild(next);
     }
     if(nav.children.length) wrap.appendChild(nav);
