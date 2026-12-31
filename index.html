@@ -1255,6 +1255,41 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
     return (LEVEL_ORDER[a.level || "A2"] ?? 1) - (LEVEL_ORDER[b.level || "A2"] ?? 1);
   }
 
+  // ---------- military sub-groups (by use) ----------
+  // Words are listed by their English spelling, separated by "|". A military word
+  // that is missing here shows up in "Інше".
+  const MILITARY_GROUPS = [
+    ["Звання та посади", "soldier|officer|private|corporal|sergeant|lieutenant|captain|major|colonel|general|commander|recruit|veteran|sniper|gunner|tanker|pilot|sailor|medic|sapper|scout|signaller|paratrooper|volunteer|mercenary|sentry"],
+    ["Підрозділи та роди військ", "troops|forces|navy|air force|infantry|artillery|cavalry|marines|engineer unit|squad|platoon|company|battalion|regiment|brigade|division|corps|army group|unit|crew|patrol|convoy|detachment|reinforcements|reserve|headquarters|staff|fleet"],
+    ["Зброя та боєприпаси", "weapon|arms|rifle|assault rifle|machine gun|pistol|gun|cannon|mortar|howitzer|rocket launcher|grenade|mine|explosive|bomb|shell|bullet|cartridge|ammunition|magazine|trigger|barrel|sight|scope|bayonet|knife blade|missile|warhead|booby trap|tripwire|flare|tracer round|safety catch|calibre|unexploded ordnance"],
+    ["Техніка", "tank|armoured vehicle|jeep|fighter jet|bomber|helicopter|drone|unmanned aerial vehicle|radar|air defence|warship|submarine|destroyer|aircraft carrier|aircraft|vessel|vehicle convoy|landing craft|armoured column|fuel truck|generator"],
+    ["Спорядження", "helmet|armour|body armour|uniform|camouflage|backpack load|gear|equipment|supplies|rations|canteen|gas mask|binoculars|night vision|holster|sling|tripod|thermal imager|laser sight|entrenching tool|sandbag|sleeping mat|dog tag|insignia|chevron|beret|combat boots|knee pads|ear protection|mine detector|field kitchen|water supply|fuel"],
+    ["Тактика та бойові дії", "battle|combat|warfare|offensive|counteroffensive|defence|attack|assault|raid|air raid|strike|shelling|bombardment|crossfire|ambush|siege|blockade|retreat|withdrawal|advance|encirclement|breakthrough|manoeuvre|tactics|strategy|mission|operation|air strike|missile strike|drone strike|electronic warfare|air superiority|fire support|covering fire|friendly fire|direct hit|blast wave|fire|smoke screen|attack|assault|invade|occupy|liberate|resist|surround|breach|shoot|aim|reload|bomb|explode|detonate|demine|destroy|damage|intercept|shoot down|sink|capture|defend|retreat|advance|ambush|shell|dig in|take cover|camouflage|fortify|reinforce|tactical|strategic|offensive|defensive|covert|lethal"],
+    ["Накази, команди та зв'язок", "order|command|briefing|report|intelligence|reconnaissance|surveillance|radio set|walkie-talkie|antenna|signal|code|cipher|call sign|password check|coordinates|grid|target|range|obey|salute|report back|transmit|jam|scout|observe|detect|locate|attention|at ease|forward|halt|roger|copy that|stand by|over|incoming|all clear|alert|siren|classified"],
+    ["Позиції та укріплення", "command post|base|barracks|camp|checkpoint|outpost|trench|dugout|foxhole|shelter|bunker|bomb shelter|fortification|barricade|barbed wire|minefield|front line|front|rear|flank|battlefield|territory|border|airfield|runway|harbour|warehouse|depot|firing position|observation post|assembly point|no man's land|occupied territory|liberated village|crater|debris"],
+    ["Медицина та евакуація", "casualty|wounded|injury|wound|shrapnel|concussion|bleeding|tourniquet|bandage|stretcher|first aid|first aid kit|field hospital|ambulance crew|blood type|painkiller shot|fracture|burn|shock|rehabilitation|evacuation|evacuate|rescue|humanitarian corridor|missing|fallen"],
+    ["Служба та армійське життя", "conscription|mobilisation|enlistment|service|duty|shift|guard|leave|rank|promotion|medal|award|honour|courage|bravery|discipline|training|drill|exercise|parade|oath|flag|anthem|logistics|maintenance|repair crew|serve|enlist|mobilise|deploy|command|march|patrol|guard|supply|assemble|dismantle|inspect|train|promote|discharge|military|armed|unarmed|armoured|vigilant|heroic"],
+    ["Війна, мир і цивільні", "war|conflict|invasion|occupation|liberation|resistance|enemy|ally|civilian|hostage|prisoner of war|captivity|exchange|refugee|victory|defeat|ceasefire|truce|peace talks|treaty|surrender|traitor|spy|sabotage|propaganda|sanctions|aid|blackout|curfew|martial law|negotiate|withdraw|escape|hostile|allied|captured|explosive"]
+  ];
+  function buildMilitaryGroups(items){
+    const byId = new Map(items.map(it=> [it[0].toLowerCase(), it]));
+    const used = new Set();
+    const groups = MILITARY_GROUPS.map(([label, list], i)=>{
+      const own = [];
+      list.split("|").forEach(word=>{
+        const id = word.toLowerCase();
+        if(used.has(id) || !byId.has(id)) return;
+        used.add(id);
+        own.push(byId.get(id));
+      });
+      own.sort((a,b)=> LEVEL_ORDER[a[3]||"A2"] - LEVEL_ORDER[b[3]||"A2"]);
+      return {slug:"mil-" + i, label, items:own};
+    });
+    const other = items.filter(it=> !used.has(it[0].toLowerCase()));
+    if(other.length) groups.push({slug:"mil-other", label:"Інше", items:other});
+    return groups;
+  }
+
   // ---------- word sections shown on the first tab ----------
   // Themed sections take whole topics plus their extra words. Everything else is
   // split by level into everyday (A1–A2) and advanced (B1–C2) words.
@@ -1290,6 +1325,7 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
       .concat(themed, {slug:"sec-advanced", label:"Поглиблені", items:advanced});
     all.forEach(section=>{
       section.items = section.items.slice().sort((a,b)=> (LEVEL_ORDER[a[3]||"A2"] - LEVEL_ORDER[b[3]||"A2"]));
+      if(section.slug === "sec-military") section.groups = buildMilitaryGroups(section.items);
     });
     return all;
   })();
@@ -2807,6 +2843,7 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
     dictLevel: "all",
     posLevel: "all",
     sectionLevel: "all",
+    groupSection: null,
     posQuery: "",
     readingIndex: 0,
     idiomQuery: "",
@@ -3142,6 +3179,7 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
     if(state.view === "picker") renderPicker(wrap);
     else if(state.view === "posPicker") renderPosPicker(wrap);
     else if(state.view === "overview") renderOverview(wrap);
+    else if(state.view === "sectionGroups") renderSectionGroups(wrap);
     else if(state.view === "study") renderStudy(wrap);
     else if(state.view === "quiz") renderQuiz(wrap);
     else if(state.view === "summary") renderSummary(wrap);
@@ -3222,11 +3260,27 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
   }
 
   function showOverview(topic, fromView){
+    if(topic.groups){ state.groupSection = topic; state.view = "sectionGroups"; render(); return; }
     state.sectionLevel = "all";
     state.topic = topic;
     state.returnView = fromView || state.view;
     state.view = "overview";
     render();
+  }
+
+  function renderSectionGroups(wrap){
+    const section = state.groupSection;
+    const back = document.createElement("button"); back.className = "eq-back"; back.textContent = "← Усі розділи";
+    back.onclick = ()=>{ state.view = "picker"; render(); };
+    wrap.appendChild(back);
+
+    const kicker = document.createElement("p"); kicker.className = "eq-kicker"; kicker.textContent = "Лексика за розділами";
+    const title = document.createElement("h1"); title.className = "eq-title"; title.textContent = section.label;
+    wrap.appendChild(kicker); wrap.appendChild(title);
+
+    renderDirToggle(wrap);
+    const all = {slug:section.slug, label:section.label + ": усі слова", items:section.items};
+    renderTopicGrid(wrap, section.groups.concat(all), "sectionGroups");
   }
 
   function renderOverview(wrap){
