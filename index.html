@@ -2790,6 +2790,9 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
       if(state.answered){
         if(opt === state.current) btn.classList.add("correct");
         else if(opt === state.picked) btn.classList.add("wrong");
+        // UA → EN, wrong answer: show what each highlighted word means.
+        const missed = state.picked !== state.current;
+        if(!enFirst && missed && (opt === state.current || opt === state.picked)) btn.textContent = opt[0] + " — " + opt[1];
       }
       btn.onclick = ()=> answer(opt);
       opts.appendChild(btn);
