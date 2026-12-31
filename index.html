@@ -1173,6 +1173,40 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
     ]}
   ];
 
+  // ---------- extra vocabulary for the themed sections ----------
+  // "english=переклад" pairs separated by ";" (an optional third "=" part is the level).
+  const EXTRA_WORDS = {
+    military: {
+      n: `soldier=солдат=A2;officer=офіцер=A1;private=рядовий=A2;corporal=капрал, молодший сержант;sergeant=сержант;lieutenant=лейтенант=B1;captain=капітан=A2;major=майор=A2;colonel=полковник=B1;general=генерал=B1;commander=командир;recruit=новобранець;veteran=ветеран;troops=війська=B1;forces=збройні сили;navy=військово-морський флот;air force=повітряні сили;infantry=піхота;artillery=артилерія;cavalry=кавалерія, аеромобільні частини=C1;marines=морська піхота;paratrooper=десантник;sniper=снайпер=C1;gunner=навідник, кулеметник=C1;tanker=танкіст=C1;pilot=пілот=A2;sailor=моряк=A1;medic=санітар, військовий медик=C1;sapper=сапер=C2;scout=розвідник;signaller=зв'язківець;engineer unit=інженерний підрозділ;squad=відділення;platoon=взвод=C1;company=рота=A2;battalion=батальйон;regiment=полк;brigade=бригада;division=дивізія;corps=корпус=C1;army group=угруповання армій;unit=підрозділ, частина=A2;crew=екіпаж, розрахунок;patrol=патруль=B1;convoy=колона, конвой=C1;detachment=загін;reinforcements=підкріплення;reserve=резерв=B1;headquarters=штаб;staff=штабні офіцери, особовий склад=A2;command post=командний пункт;base=база=A2;barracks=казарма;camp=табір=A1;checkpoint=блокпост;outpost=аванпост=C1;trench=окоп, траншея;dugout=бліндаж=C2;foxhole=одиночний окоп=C2;shelter=укриття=B1;bunker=бункер=C1;bomb shelter=бомбосховище;fortification=укріплення=C2;barricade=барикада=C1;barbed wire=колючий дріт;minefield=мінне поле=C2;front line=лінія фронту;front=фронт=A1;rear=тил;flank=фланг;battlefield=поле бою;territory=територія;border=кордон=B1;airfield=аеродром=C1;runway=злітна смуга=B1;harbour=гавань=B1;warehouse=склад;depot=військовий склад, депо;weapon=зброя=B1;arms=озброєння;rifle=гвинтівка;assault rifle=автомат;machine gun=кулемет;pistol=пістолет;gun=гармата, рушниця=A2;cannon=гармата;mortar=міномет;howitzer=гаубиця=C2;rocket launcher=гранатомет, реактивна установка;grenade=граната=C1;mine=міна=A1;explosive=вибухова речовина;bomb=бомба=B1;shell=снаряд=A2;bullet=куля=B1;cartridge=патрон=C1;ammunition=боєприпаси;magazine=магазин (зброї)=A1;trigger=спусковий гачок=B1;barrel=ствол=B1;sight=приціл=A1;scope=оптичний приціл=B1;bayonet=багнет=C2;knife blade=лезо ножа;tank=танк=B1;armoured vehicle=бронетранспортер;armour=броня=C1;jeep=позашляховик=C1;fighter jet=винищувач;bomber=бомбардувальник;helicopter=гелікоптер;drone=дрон;unmanned aerial vehicle=безпілотник;missile=ракета;warhead=боєголовка=C2;radar=радар;air defence=протиповітряна оборона;warship=військовий корабель;submarine=підводний човен=B1;destroyer=есмінець=C1;aircraft carrier=авіаносець;fleet=флот;helmet=каска, шолом=B1;body armour=бронежилет;uniform=форма=A2;camouflage=камуфляж, маскування=C1;backpack load=вага спорядження;gear=спорядження;equipment=обладнання=B1;supplies=припаси;rations=пайок;canteen=фляга, їдальня=B1;gas mask=протигаз;binoculars=бінокль=C2;night vision=прилад нічного бачення;walkie-talkie=рація;radio set=радіостанція;antenna=антена;signal=сигнал=B1;code=код, шифр=A1;cipher=шифр=C2;call sign=позивний;password check=перевірка пароля;coordinates=координати;grid=координатна сітка;target=ціль=A2;range=дальність, полігон=A2;calibre=калібр=C2;battle=битва=B1;combat=бій=B1;warfare=ведення війни;war=війна=A1;conflict=конфлікт=B1;invasion=вторгнення=B1;occupation=окупація=A2;liberation=звільнення=B1;resistance=опір;offensive=наступ=B1;counteroffensive=контрнаступ=C2;defence=оборона=B1;attack=атака=A2;assault=штурм;raid=рейд, наліт=B1;air raid=повітряна тривога, авіаналіт;strike=удар=A2;shelling=обстріл;bombardment=бомбардування=C1;crossfire=перехресний вогонь=C2;ambush=засідка=C1;siege=облога;blockade=блокада=C1;retreat=відступ;withdrawal=відведення військ;advance=просування=B1;encirclement=оточення=C2;breakthrough=прорив=B1;manoeuvre=маневр=C1;tactics=тактика;strategy=стратегія=A2;mission=завдання, місія=B1;operation=операція=B1;order=наказ=A1;command=команда, командування=B1;briefing=інструктаж;report=доповідь=A2;intelligence=розвіддані=A2;reconnaissance=розвідка=C1;surveillance=спостереження;enemy=ворог=B1;ally=союзник;civilian=цивільний=B1;hostage=заручник;prisoner of war=військовополонений;captivity=полон=C1;exchange=обмін=A2;refugee=біженець;evacuation=евакуація;casualty=постраждалий, втрата;wounded=поранені;injury=травма=B1;wound=рана=B1;shrapnel=уламки=C2;concussion=контузія=C1;bleeding=кровотеча;tourniquet=турнікет=C2;bandage=бинт, пов'язка=B1;stretcher=ноші=C2;first aid=перша допомога;first aid kit=аптечка;field hospital=польовий шпиталь;ambulance crew=бригада швидкої;blood type=група крові;painkiller shot=знеболювальний укол;fracture=перелом;burn=опік=A2;shock=шок=A2;rehabilitation=реабілітація;victory=перемога=B1;defeat=поразка=B1;ceasefire=припинення вогню=C2;truce=перемир'я=C1;peace talks=мирні переговори;treaty=договір;surrender=капітуляція;mobilisation=мобілізація=C2;conscription=призов=C2;enlistment=вступ на службу=C2;service=служба=B1;duty=обов'язок, чергування=B1;shift=зміна=B1;guard=варта, охорона=A2;sentry=вартовий=C2;leave=відпустка=A1;rank=звання=B1;promotion=підвищення=B1;medal=медаль=A2;award=нагорода=A2;honour=честь=A2;courage=мужність=B1;bravery=хоробрість;discipline=дисципліна;training=навчання, підготовка=A2;drill=муштра, тренування=A2;exercise=військові навчання=A1;parade=парад;salute=військове вітання=C1;oath=присяга;flag=прапор=A1;anthem=гімн;volunteer=доброволець=B1;mercenary=найманець=C2;traitor=зрадник;spy=шпигун=A1;sabotage=диверсія=C1;propaganda=пропаганда;sanctions=санкції;aid=допомога=B1;logistics=логістика=C1;fuel=пальне=B1;maintenance=технічне обслуговування=B1;repair crew=ремонтна бригада;blackout=відключення світла, затемнення=C1;siren=сирена=C1;alert=тривога;curfew=комендантська година=C1;martial law=воєнний стан;debris=уламки, завали=B1;crater=вирва;smoke screen=димова завіса;fire=вогонь=A1;aircraft=літак;vessel=судно=B1;vehicle convoy=автоколона;landing craft=десантний катер;armoured column=бронеколона;firing position=вогнева позиція;observation post=спостережний пункт;assembly point=пункт збору;no man's land=нічийна земля;occupied territory=окупована територія;liberated village=звільнене село;humanitarian corridor=гуманітарний коридор;air strike=авіаудар;missile strike=ракетний удар;drone strike=удар дроном;electronic warfare=радіоелектронна боротьба;air superiority=панування в повітрі;fire support=вогнева підтримка;covering fire=прикривальний вогонь;friendly fire=вогонь по своїх;direct hit=пряме влучання;blast wave=вибухова хвиля;unexploded ordnance=боєприпас, що не розірвався;booby trap=розтяжка, пастка;tripwire=дріт розтяжки=C2;mine detector=міношукач;flare=сигнальна ракета;tracer round=трасуючий набій;safety catch=запобіжник;holster=кобура=C2;sling=ремінь для зброї=C1;tripod=тринога=C2;thermal imager=тепловізор;laser sight=лазерний приціл;entrenching tool=саперна лопатка;sandbag=мішок із піском=C2;generator=генератор;fuel truck=паливозаправник;field kitchen=польова кухня;water supply=водопостачання;sleeping mat=каремат;dog tag=жетон;insignia=знаки розрізнення=C2;chevron=шеврон=C2;beret=берет=C2;combat boots=берці;knee pads=наколінники;ear protection=захист слуху`,
+      v: `serve=служити=A2;enlist=вступати на службу;mobilise=мобілізувати=C2;deploy=розгортати, відправляти;command=командувати=B1;obey=виконувати, підкорятися;salute=віддавати честь=C1;march=марширувати=A1;patrol=патрулювати=B1;guard=охороняти=A2;defend=захищати=B1;attack=атакувати=A2;assault=штурмувати;invade=вторгатися=A2;occupy=окупувати=B1;liberate=звільняти=B1;resist=чинити опір=B1;advance=просуватися=B1;retreat=відступати;withdraw=відходити, виводити війська;surround=оточувати=B1;breach=проривати;ambush=влаштовувати засідку=C1;shoot=стріляти=A2;fire=відкривати вогонь=A1;aim=цілитися=B1;reload=перезаряджати=C1;shell=обстрілювати=A2;bomb=бомбити=B1;explode=вибухати;detonate=підривати=C1;demine=розміновувати;destroy=знищувати=A2;damage=пошкоджувати=B1;intercept=перехоплювати;shoot down=збивати;sink=топити=A2;capture=захоплювати в полон=B1;surrender=здаватися;escape=тікати, вириватися=A2;evacuate=евакуювати;rescue=рятувати=B1;wound=поранити=B1;bandage=перев'язувати=B1;camouflage=маскувати=C1;dig in=окопуватися;take cover=ховатися в укриття;scout=розвідувати;observe=спостерігати=B1;detect=виявляти;locate=визначати місцезнаходження=B1;report back=доповідати;transmit=передавати (сигнал);jam=глушити (зв'язок)=A2;supply=постачати=B1;reinforce=посилювати;fortify=укріплювати=C1;assemble=збирати, шикуватися;dismantle=розбирати=C1;inspect=оглядати, перевіряти;train=тренувати=A1;promote=підвищувати у званні=B1;discharge=звільняти зі служби;negotiate=вести переговори=B1`,
+      adj: `military=військовий=A2;armed=озброєний=A2;unarmed=беззбройний=C1;armoured=броньований=C2;tactical=тактичний=C2;strategic=стратегічний=B1;offensive=наступальний=B1;defensive=оборонний;hostile=ворожий=C1;allied=союзний;classified=засекречений;covert=прихований, таємний=C1;explosive=вибухонебезпечний;lethal=смертельний=C1;wounded=поранений;missing=зниклий безвісти=A2;captured=захоплений у полон;fallen=загиблий=B1;heroic=героїчний=C1;vigilant=пильний=C2`,
+      other: `attention=струнко!=A2;at ease=вільно!;forward=вперед=A2;halt=стій!;roger=прийняв, зрозумів=B1;copy that=вас зрозумів;stand by=чекайте, будьте напоготові;over=прийом (кінець передачі)=A1;incoming=увага, обстріл!;all clear=відбій, небезпеки немає`
+    },
+    work: {
+      n: `employment=зайнятість=B1;unemployment=безробіття=B1;career=кар'єра=B1;occupation=рід занять=A2;profession=професія=B1;vacancy=вакансія=B1;applicant=кандидат, заявник;application=заява=B1;resume=резюме;cover letter=супровідний лист;reference=рекомендація;recruiter=рекрутер=C1;hiring=наймання;interview panel=комісія на співбесіді;probation=випробувальний термін=C1;contract extension=продовження контракту;notice period=термін попередження про звільнення;resignation=звільнення за власним бажанням;dismissal=звільнення=C1;redundancy=скорочення штату=C2;retirement age=пенсійний вік;pension=пенсія;wage=погодинна платня;bonus=премія=A2;raise=підвищення зарплати=A2;income=дохід=B1;expenses=витрати;overtime=понаднормова робота;sick leave=лікарняний;maternity leave=декретна відпустка;day off=вихідний;full-time job=робота на повну зайнятість;part-time job=підробіток, неповна зайнятість;freelancer=фрилансер=C2;intern=стажер=C1;trainee=практикант, учень;assistant=помічник=A2;executive=керівник вищої ланки;supervisor=начальник зміни, куратор;director board=рада директорів;shareholder=акціонер;stakeholder=зацікавлена сторона=C1;client base=клієнтська база;supplier=постачальник;vendor=продавець, постачальник;consumer=споживач=B1;competitor=конкурент=B1;partnership=партнерство;corporation=корпорація;enterprise=підприємство;branch office=філія;department=відділ=B1;human resources=відділ кадрів;accounting=бухгалтерія;accountant=бухгалтер=B1;marketing=маркетинг;advertising=реклама=A2;sales department=відділ продажів;customer service=обслуговування клієнтів;management=керівництво, управління=B1;teamwork=командна робота=B1;leadership=лідерство=B1;workload=навантаження=C1;task=завдання=A2;assignment=доручення=B1;project manager=керівник проєкту;milestone=ключовий етап=C1;deadline extension=перенесення терміну;agenda=порядок денний=B1;minutes=протокол зборів;conference=конференція;presentation=презентація=B1;proposal=пропозиція=B1;feedback=відгук;performance review=оцінка роботи;achievement=досягнення=B1;efficiency=ефективність=B1;productivity=продуктивність;revenue=виторг;turnover=оборот;loss=збиток=B1;investment=інвестиція;investor=інвестор;share price=ціна акції;stock market=фондовий ринок;asset=актив=B1;liability=зобов'язання;debt=борг=B1;credit=кредит=A2;mortgage=іпотека;insurance=страхування=B1;tax=податок=B1;fee=плата, комісія=A2;invoice=рахунок-фактура=C1;quotation=комерційна пропозиція, цитата;purchase order=замовлення на закупівлю;delivery note=накладна;shipment=відвантаження, партія;inventory=товарні запаси;stock=запас товару;wholesale=гуртова торгівля;retail=роздрібна торгівля=B1;market share=частка ринку;demand=попит=B1;offer=пропозиція=A2;pricing=ціноутворення;margin=маржа;forecast=прогноз=B1;economy=економіка=B1;inflation=інфляція;recession=спад;currency=валюта=B1;exchange rate=обмінний курс;agreement=угода=B1;negotiation=переговори=B1;clause=пункт договору;signature=підпис=B1;deadline pressure=тиск термінів;policy=правила, політика компанії=B1;procedure=процедура;regulation=норма, регламент=B1;compliance=дотримання норм=C1;confidentiality=конфіденційність=C1;attachment=вкладення=B1;recipient=одержувач;sender=відправник=C2;subject line=тема листа;conference call=телефонна нарада;workstation=робоче місце=C2;commute=дорога на роботу;colleagues lunch=обід з колегами;headquarter office=головний офіс;facility=об'єкт, потужність=B1;goods=товари=B1;product=продукт=A2;service provider=постачальник послуг;brochure=брошура;launch=запуск продукту=B1;trademark=торгова марка;patent=патент;audit=аудит;bankruptcy=банкрутство;founder=засновник=B1;owner=власник=A1;chairman=голова правління=A2;union=профспілка=B1;strike action=страйк;business card=візитка;workplace=робоче місце=B1;job offer=пропозиція роботи;job description=посадова інструкція;skill set=набір навичок;training course=навчальний курс;working hours=робочі години;lunch break=обідня перерва;team leader=керівник команди;head office=головний офіс;board meeting=засідання правління;annual report=річний звіт;business trip=відрядження;cash flow=грошовий потік;net profit=чистий прибуток;supply chain=ланцюг постачання;target market=цільовий ринок;brand awareness=впізнаваність бренду;work-life balance=баланс роботи та життя;remote work=віддалена робота;open-plan office=офіс відкритого типу;payslip=розрахунковий листок;appraisal=атестація=C1;mentor=наставник;workforce=робоча сила`,
+      v: `apply=подавати заяву=A2;recruit=набирати персонал;hire=наймати=B1;fire=звільняти (з роботи)=A1;dismiss=звільняти, відхиляти;resign=звільнятися;retire=виходити на пенсію=A2;promote=підвищувати, просувати=B1;earn=заробляти=A2;invest=інвестувати=B1;lend=позичати комусь=A2;borrow=позичати в когось=A1;owe=заборгувати=B1;afford=мати змогу дозволити собі=B1;charge=стягувати плату=B1;refund=повертати гроші=B1;purchase=придбати;supply=постачати=B1;deliver=доставляти=B1;order=замовляти=A1;launch=запускати=B1;advertise=рекламувати=B1;compete=конкурувати=B1;expand=розширювати=B1;merge=об'єднуватися;acquire=придбати, поглинати=B1;manage=керувати=A2;supervise=наглядати;delegate=доручати;coordinate=координувати;schedule=планувати за графіком=A2;postpone=відкладати;reschedule=переносити=C1;attend=відвідувати=B1;participate=брати участь=B1;present=представляти=A1;propose=пропонувати=B1;approve=схвалювати=B1;reject=відхиляти=B1;confirm=підтверджувати=B1;cancel=скасовувати=B1;sign=підписувати=A1;submit=подавати, здавати;review=переглядати=A1;revise=переробляти=B1;draft=складати чернетку;forward=пересилати=A2;reply=відповідати=A2;attach=прикріплювати=B1;file=підшивати, подавати документ=A1;estimate=оцінювати приблизно=B1;calculate=обчислювати=B1;budget=планувати бюджет=A2;reduce=зменшувати=B1;increase=збільшувати=A2;achieve=досягати=A2;succeed=досягати успіху=A2;fail=зазнавати невдачі=A2;collaborate=співпрацювати=C1;commute=їздити на роботу;train staff=навчати персонал`,
+      adj: `employed=працевлаштований;unemployed=безробітний=B1;self-employed=самозайнятий;experienced=досвідчений=B1;skilled=кваліфікований;qualified=з кваліфікацією=B1;competent=компетентний;efficient=ефективний=B1;productive=продуктивний=B1;ambitious=амбітний=B1;reliable=надійний=B1;responsible=відповідальний=B1;flexible hours=гнучкий графік;profitable=прибутковий;affordable=доступний за ціною;overdue=прострочений=C1;confidential=конфіденційний;annual=щорічний=B1;monthly=щомісячний=B1;temporary=тимчасовий=B1;permanent=постійний=B1;corporate=корпоративний;financial=фінансовий=B1;commercial=комерційний=B1;urgent=терміновий=B1`,
+      other: `on behalf of=від імені;in charge of=відповідальний за;on schedule=за графіком;ahead of schedule=з випередженням графіка;as soon as possible=якнайшвидше;best regards=з найкращими побажаннями`
+    },
+    travel: {
+      n: `journey=подорож=A2;trip=поїздка=A1;voyage=морська подорож=B1;excursion=екскурсія;tour=тур=A2;tour guide=екскурсовод;itinerary plan=план маршруту;destination=пункт призначення=B1;departure=відправлення=B1;arrival=прибуття=B1;departure lounge=зала вильоту;arrivals hall=зала прильоту;terminal=термінал=B1;boarding pass=посадковий талон;boarding=посадка;gate number=номер виходу;check-in desk=стійка реєстрації;luggage=багаж=B1;baggage claim=видача багажу;hand luggage=ручна поклажа;suitcase=валіза=A2;backpacker=турист із рюкзаком=B1;customs=митниця=B1;customs officer=митник;border control=прикордонний контроль;immigration=імміграційний контроль=B1;embassy visit=візит до посольства;consulate=консульство=C1;insurance policy=страховий поліс;travel agency=турагентство;booking=бронювання=B1;reservation=резервування=B1;cancellation=скасування=C1;refund=повернення коштів=B1;fare zone=тарифна зона;one-way ticket=квиток в один бік;return ticket=квиток туди й назад;timetable board=табло розкладу;delay=затримка=A2;stopover=зупинка в дорозі;connection=пересадка=B1;flight=рейс=A2;flight attendant=бортпровідник;cabin=салон, каюта=B1;aisle=прохід=A2;window seat=місце біля вікна;seat belt=ремінь безпеки;turbulence=турбулентність=B1;take-off=зліт=B1;landing=посадка літака;jet lag=збій біоритмів після перельоту;platform=платформа=B1;carriage=вагон=B1;compartment=купе=C1;conductor=провідник;ticket office=квиткова каса;underground station=станція метро;tram=трамвай=A2;trolleybus=тролейбус=C2;coach station=автовокзал;bus stop=автобусна зупинка;taxi rank=стоянка таксі;ferry=пором=B1;cruise liner=круїзний лайнер;deck=палуба;port=порт=B1;dock=причал;lifeboat=рятувальний човен=C2;car hire=прокат авто;rental=оренда;driving licence=водійські права;registration plate=номерний знак;petrol station=заправка;parking lot=паркінг;motorway exit=з'їзд з траси;junction=перехрестя, розв'язка;traffic jam=затор;traffic lights=світлофор;zebra crossing=пішохідний перехід;speed limit=обмеження швидкості;toll=плата за проїзд;breakdown=поломка;tow truck=евакуатор;spare tyre=запасне колесо;windscreen=лобове скло=B1;boot=багажник=B1;hotel=готель=A1;hostel=хостел=B1;guest house=гостьовий будинок;resort=курорт=B1;campsite=кемпінг=B1;tent=намет=B1;sleeping bag=спальний мішок;reception=рецепція=B1;receptionist=адміністратор=A2;lobby=вестибюль;key card=ключ-картка;single room=одномісний номер;double room=двомісний номер;suite=люкс;check-out=виселення;room service=обслуговування номерів;housekeeping=прибирання номерів=C2;amenities=зручності=C1;vacancy sign=табличка про вільні місця;deposit=завдаток=B1;tip=чайові=A2;bill=рахунок=A2;menu of the day=комплексне меню;local cuisine=місцева кухня;street food=вулична їжа;takeaway=їжа з собою=B1;cafe=кав'ярня=A1;pub=паб=B1;sight=пам'ятка=A1;monument=монумент=B1;statue=статуя=A2;cathedral=собор;castle=замок=A2;palace=палац=A1;fortress=фортеця=C1;ruins=руїни;old town=старе місто;square=площа=A2;fountain=фонтан=B1;market stall=ринковий прилавок;gift shop=сувенірна крамниця;postcard=листівка=B1;guidebook=путівник=A2;city map=карта міста;compass point=сторона світу;direction sign=вказівник;scenery=краєвид=A2;view=вид=A2;landscape=пейзаж=A2;countryside=сільська місцевість=A2;seaside=узбережжя моря=A2;beach=пляж=A1;cliff=скеля=B1;cave=печера=B1;canyon=каньйон;lake=озеро=A2;bay=затока=A2;peninsula=півострів=C1;mountain range=гірський хребет;national park=національний парк;trail=стежка=B1;hike=піший похід=A2;adventure=пригода=A2;sunbed=шезлонг=C2;sunscreen=сонцезахисний крем=C2;swimsuit=купальник=A2;adapter=перехідник=C1;power bank=павербанк;currency exchange=обмін валют;cash machine=банкомат;pickpocket=кишеньковий злодій=C2;lost property=бюро знахідок;emergency number=номер екстреної допомоги;phrasebook=розмовник;time zone=часовий пояс;peak season=високий сезон;low season=низький сезон;package holiday=пакетний тур;backpacking=подорож із рюкзаком=B1;boarding time=час посадки;departure board=табло вильотів;security check=контроль безпеки;passport control=паспортний контроль;travel document=проїзний документ;entry stamp=штамп про в'їзд;exchange office=пункт обміну;tourist information=туристична інформація;sightseeing tour=оглядова екскурсія;local guide=місцевий гід;entrance fee=плата за вхід;opening hours=години роботи;left luggage=камера схову;lost luggage=загублений багаж;direct flight=прямий рейс;connecting flight=стикувальний рейс;budget airline=лоукостер;road trip=подорож автомобілем;service station=придорожня станція;pedestrian zone=пішохідна зона;side street=бічна вулиця;main road=головна дорога;city centre=центр міста;outskirts=околиці;neighbourhood=район=B1;bed and breakfast=міні-готель зі сніданком;full board=повний пансіон;half board=напівпансіон;all inclusive=все включено;wake-up call=дзвінок-будильник;travel sickness=закачування;altitude=висота над рівнем моря;hiking boots=трекінгові черевики;flashlight=ліхтарик=C1;raincoat=дощовик=A2`,
+      v: `travel=подорожувати=A1;depart=відправлятися=B1;arrive=прибувати=A1;board=сідати на борт=A1;check in=реєструватися, заселятися;check out=виселятися;book=бронювати=A1;reserve=резервувати=B1;pack=пакувати=A2;unpack=розпаковувати=B1;land=приземлятися=A2;take off=злітати;set off=вирушати;stop over=зупинятися по дорозі;get on=сідати в транспорт;get off=виходити з транспорту;hitchhike=подорожувати автостопом=C2;sightsee=оглядати пам'ятки;explore=досліджувати=A2;wander=блукати=A2;get lost=заблукати;ask the way=питати дорогу;hire a car=орендувати авто;overtake=обганяти;park=паркуватися=A1;refuel=заправлятися=C2;declare=декларувати=B1;postpone a trip=відкладати поїздку;sunbathe=засмагати=B1;camp=жити в наметі=A1`,
+      adj: `abroad=закордонний, за кордоном=A2;domestic=внутрішній;scenic=мальовничий=B1;picturesque=живописний;remote=віддалений=A2;fully booked=без вільних місць;duty-free=безмитний=B1;delayed flight=затриманий рейс;non-stop=без пересадок;overnight=нічний=B1;breathtaking=захопливий;touristy=розрахований на туристів=C2;exotic=екзотичний;convenient location=зручне розташування`,
+      other: `on board=на борту;on foot=пішки;by air=літаком;by sea=морем;straight ahead=прямо;round the corner=за рогом;have a nice trip=щасливої дороги;how do I get to=як дістатися до`
+    }
+  };
+  const SECTION_LABELS = {military:"Військова", work:"Робота і бізнес", travel:"Подорожі"};
+  Object.keys(EXTRA_WORDS).forEach(key=>{
+    const items = [];
+    Object.keys(EXTRA_WORDS[key]).forEach(pos=>{
+      EXTRA_WORDS[key][pos].split(";").forEach(pair=>{
+        const [en, ua, level] = pair.split("=");
+        items.push([en, ua, pos, level || "B2"]);
+      });
+    });
+    TOPICS.push({slug:"x-" + key, label:SECTION_LABELS[key], items});
+  });
+
   const POS_GROUPS = [
     {tag:"n", label:"Іменники"},
     {tag:"v", label:"Дієслова"},
@@ -1220,6 +1254,45 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
   function byLevel(a, b){
     return (LEVEL_ORDER[a.level || "A2"] ?? 1) - (LEVEL_ORDER[b.level || "A2"] ?? 1);
   }
+
+  // ---------- word sections shown on the first tab ----------
+  // Themed sections take whole topics plus their extra words. Everything else is
+  // split by level into everyday (A1–A2) and advanced (B1–C2) words.
+  const SECTIONS = (function(){
+    const THEMED = [
+      {key:"military", topics:[]},
+      {key:"work", topics:["work","office2","business","banking","verbs6","jobs","qualifications"]},
+      {key:"travel", topics:["city","travel2","transport2","cityplaces","directions","geography","countries","diningout"]}
+    ];
+    const taken = new Set();
+    const themed = THEMED.map(section=>{
+      const seen = new Map(), items = [];
+      const slugs = section.topics.concat("x-" + section.key);
+      TOPICS.filter(t=> slugs.indexOf(t.slug) !== -1).forEach(topic=>{
+        topic.items.forEach(it=>{
+          const id = it[0].toLowerCase();
+          const prev = seen.get(id);
+          if(prev !== undefined){
+            const have = new Set(meanings(items[prev][1]).map(meaningKey));
+            const extra = meanings(it[1]).filter(m=> !have.has(meaningKey(m)));
+            if(extra.length) items[prev] = [items[prev][0], items[prev][1] + "; " + extra.join(", "), items[prev][2], items[prev][3]];
+            return;
+          }
+          seen.set(id, items.length); taken.add(id); items.push(it);
+        });
+      });
+      return {slug:"sec-" + section.key, label:SECTION_LABELS[section.key], items};
+    });
+    const rest = DICTIONARY.filter(it=> !taken.has(it[0].toLowerCase()));
+    const everyday = rest.filter(it=> (it[3]||"A2") === "A1" || (it[3]||"A2") === "A2");
+    const advanced = rest.filter(it=> everyday.indexOf(it) === -1);
+    const all = [{slug:"sec-general", label:"Загальні слова", items:everyday}]
+      .concat(themed, {slug:"sec-advanced", label:"Поглиблені", items:advanced});
+    all.forEach(section=>{
+      section.items = section.items.slice().sort((a,b)=> (LEVEL_ORDER[a[3]||"A2"] - LEVEL_ORDER[b[3]||"A2"]));
+    });
+    return all;
+  })();
 
   // ---------- reading texts ----------
   const READING = [
@@ -2733,6 +2806,7 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
     dictQuery: "",
     dictLevel: "all",
     posLevel: "all",
+    sectionLevel: "all",
     posQuery: "",
     readingIndex: 0,
     idiomQuery: "",
@@ -3081,7 +3155,7 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
   }
 
   const MODE_TABS = [
-    {views:["picker"], label:"За темами", go:"picker"},
+    {views:["picker"], label:"Розділи", go:"picker"},
     {views:["posPicker"], label:"За частинами мови", go:"posPicker"},
     {views:["theoryList","theoryArticle"], label:"Теорія", go:"theoryList"},
     {views:["dictionary"], label:"Словник", go:"dictionary"},
@@ -3148,6 +3222,7 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
   }
 
   function showOverview(topic, fromView){
+    state.sectionLevel = "all";
     state.topic = topic;
     state.returnView = fromView || state.view;
     state.view = "overview";
@@ -3155,19 +3230,23 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
   }
 
   function renderOverview(wrap){
-    const back = document.createElement("button"); back.className = "eq-back"; back.textContent = "← Назад до тем";
+    const back = document.createElement("button"); back.className = "eq-back"; back.textContent = "← Назад";
     back.onclick = ()=>{ state.view = state.returnView; render(); };
     wrap.appendChild(back);
 
     const kicker = document.createElement("p"); kicker.className = "eq-kicker"; kicker.textContent = state.topic.label;
-    const title = document.createElement("h1"); title.className = "eq-title"; title.textContent = "Усі слова теми";
+    const title = document.createElement("h1"); title.className = "eq-title"; title.textContent = "Усі слова";
     wrap.appendChild(kicker); wrap.appendChild(title);
 
     renderDirToggle(wrap);
+    renderLevelToggle(wrap, state.sectionLevel, (val)=>{ state.sectionLevel = val; render(); });
+    const shown = filterTopicByLevel(state.topic, state.sectionLevel);
+    const count = document.createElement("p"); count.className = "eq-dict-count"; count.textContent = shown.items.length + " слів";
+    wrap.appendChild(count);
 
     const enFirst = state.direction === "en-ua";
     const list = document.createElement("div"); list.className = "eq-study-list";
-    state.topic.items.forEach(it=>{
+    shown.items.forEach(it=>{
       const row = document.createElement("div"); row.className = "eq-study-item";
       const frontRow = document.createElement("span"); frontRow.className = "eq-study-front-row";
       const front = document.createElement("span"); front.className = "eq-study-front"; front.textContent = enFirst ? it[0] : it[1];
@@ -3183,21 +3262,21 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
 
     const btnrow = document.createElement("div"); btnrow.className = "eq-btnrow";
     const start = document.createElement("button"); start.className = "eq-btn-primary"; start.textContent = "Почати тест →";
-    start.onclick = ()=> startQuiz(state.topic, state.returnView);
+    start.disabled = !shown.items.length;
+    start.onclick = ()=> startQuiz(shown, state.returnView);
     btnrow.appendChild(start);
     wrap.appendChild(btnrow);
   }
 
-  const THEME_TOPICS = TOPICS.filter(t=> !t.grammar);
   const GRAMMAR_BLOCKS = TOPICS.filter(t=> t.grammar && t.slug !== "verbs" && t.slug !== "adjectives");
 
   function renderPicker(wrap){
     renderModeTabs(wrap);
     const kicker = document.createElement("p"); kicker.className = "eq-kicker"; kicker.textContent = "Англійська · рівень A2–B1";
-    const title = document.createElement("h1"); title.className = "eq-title"; title.textContent = "Лексика за темами";
+    const title = document.createElement("h1"); title.className = "eq-title"; title.textContent = "Лексика за розділами";
     wrap.appendChild(kicker); wrap.appendChild(title);
     renderDirToggle(wrap);
-    renderTopicGrid(wrap, THEME_TOPICS, "picker");
+    renderTopicGrid(wrap, SECTIONS, "picker");
   }
 
   const POS_LABELS = {n:"іменник", v:"дієслово", adj:"прикметник", other:"інше"};
@@ -3265,7 +3344,7 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
   }
 
   function renderStudy(wrap){
-    const back = document.createElement("button"); back.className = "eq-back"; back.textContent = "← Назад до тем";
+    const back = document.createElement("button"); back.className = "eq-back"; back.textContent = "← Назад";
     back.onclick = ()=>{ state.view = state.returnView; render(); };
     wrap.appendChild(back);
 
@@ -3396,7 +3475,7 @@ body:has(.eq-root[data-theme="dark"]){ background:#141A24; }
       nextBlockBtn.onclick = ()=> startBlock(state.blockIndex + 1);
       btnrow.appendChild(nextBlockBtn);
     }
-    const toPicker = document.createElement("button"); toPicker.className = "eq-btn-secondary"; toPicker.textContent = "Назад до тем";
+    const toPicker = document.createElement("button"); toPicker.className = "eq-btn-secondary"; toPicker.textContent = "Назад";
     toPicker.onclick = ()=>{ state.view = state.returnView; render(); };
     btnrow.appendChild(toPicker);
     wrap.appendChild(btnrow);
